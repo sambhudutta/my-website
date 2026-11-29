@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f5f0">
-  <meta name="description" content="Publications of Sambhudutta Nanda, Ph.D. Journal articles, conference papers, and patents in antenna and microwave engineering, machine learning, and IoT.">
-  <title>Publications — Sambhudutta Nanda, Ph.D.</title>
+  <meta name="description" content="Research profile of Sambhudutta Nanda, Ph.D., including publications, registered design patents, and research projects.">
+  <title>Research — Sambhudutta Nanda, Ph.D.</title>
   <style>
     :root {
       color-scheme: light;
@@ -45,13 +45,13 @@
       line-height: 1.4;
       text-transform: uppercase;
     }
-    .section { padding: 104px 0; }
+    .section { padding: 32px 0 64px; }
     .section-heading {
       display: flex;
       align-items: end;
       justify-content: space-between;
       gap: 28px;
-      margin-bottom: 42px;
+      margin-bottom: 28px;
     }
     h1, h2, h3, p { margin-top: 0; }
     h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
@@ -99,8 +99,8 @@
     .research-section { background: var(--surface); }
     .section-note { max-width: 360px; margin: 0; color: var(--muted); font-size: .93rem; }
     .publication-tools { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin: 0 0 22px; flex-wrap: wrap; }
-    .publication-count { margin: 0 0 9px; color: var(--muted); font-size: .83rem; }
-    .category-tabs { display: flex; gap: 8px; margin-bottom: 22px; flex-wrap: wrap; }
+    .publication-count { margin: 0 0 20px; color: var(--muted); font-size: .83rem; }
+    .category-tabs { display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
     .category-tab {
       padding: 8px 16px;
       border: 1px solid var(--line);
@@ -125,17 +125,24 @@
     .publication-source, .publication-publisher { margin: 0; color: var(--muted); font-size: .78rem; line-height: 1.45; }
     .publication-empty { grid-column: 1 / -1; margin: 0; padding: 22px; border: 1px dashed var(--line); border-radius: 5px; color: var(--muted); }
     .publication-category { display: inline-block; margin-bottom: 8px; padding: 2px 8px; border-radius: 3px; background: var(--pale-green); color: var(--green-dark); font-size: .7rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
-    .publication-note { margin: -7px 0 18px; color: var(--muted); font-size: .82rem; }
     .classes-footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 30px; padding: 21px 24px; border-radius: 5px; background: var(--pale-green); }
     .classes-footer p { margin: 0; color: var(--green-dark); font-size: .92rem; }
     .text-link { color: var(--green-dark); font-size: .9rem; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .playlist-search { display: grid; gap: 5px; width: min(100%, 340px); color: var(--muted); font-size: .78rem; font-weight: 650; }
+    .playlist-search input { min-height: 43px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); font: inherit; font-size: .9rem; }
+    .phd-guidance { margin-top: 0; padding: 12px; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); }
+    .phd-guidance-heading { margin-bottom: 8px; }
+    .phd-guidance-heading h3 { margin: 0; font-size: 1.15rem; }
+    .phd-guidance-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .phd-guidance-list li { padding: 7px 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); font-size: .8rem; line-height: 1.4; }
 
     .site-footer { padding: 21px 0; background: #1c3c33; color: #b8c9bf; font-size: .79rem; }
     .footer-row { display: flex; justify-content: space-between; gap: 20px; }
     .site-footer p { margin: 0; }
 
     @media (max-width: 800px) {
-      .section { padding: 78px 0; }
+      .section { padding: 24px 0 48px; }
+      .phd-guidance-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 900px) {
       .nav-row { min-height: 68px; }
@@ -174,11 +181,13 @@
       }
       .site-nav.is-open { display: flex; flex-direction: column; }
       .site-nav a { padding: 11px 0; }
-      .section-heading { align-items: start; flex-direction: column; gap: 15px; margin-bottom: 30px; }
+      .section-heading { align-items: start; flex-direction: column; gap: 15px; margin-bottom: 20px; }
       .publication-tools { align-items: stretch; flex-direction: column; gap: 5px; }
-      .publication-count { margin-bottom: 0; }
+      .playlist-search { width: 100%; }
       .publication-list { grid-template-columns: 1fr; }
       .classes-footer { align-items: flex-start; flex-direction: column; }
+      .phd-guidance { padding: 10px; }
+      .phd-guidance-list { grid-template-columns: 1fr; }
       .footer-row { flex-direction: column; gap: 5px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -198,7 +207,7 @@
       </button>
       <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
         <a href="profile.html">Profile</a>
-        <a href="research.html" aria-current="page">Publications</a>
+        <a href="research.html" aria-current="page">Research</a>
         <a href="classes.html">YouTube Classes</a>
         <a href="travels.html">Travels</a>
         <a href="gallery.html">Gallery &amp; Highlights</a>
@@ -208,30 +217,42 @@
   </header>
 
   <main>
-    <section class="section research-section" id="publications" aria-labelledby="publications-title">
+    <section class="section research-section" id="research" aria-labelledby="research-title">
       <div class="wrap">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">Scholarship & publications</p>
-            <h2 id="publications-title">Publications</h2>
+            <p class="eyebrow">Research profile</p>
+            <h2 id="research-title">Research</h2>
           </div>
-          <p class="section-note">Journal articles, conference papers, and patents. Select a title to view its Scholar record.</p>
         </div>
+        <section class="phd-guidance" id="phd-guidance" aria-labelledby="phd-guidance-title">
+          <div class="phd-guidance-heading">
+            <h3 id="phd-guidance-title">Full-time Ph.D. guidance</h3>
+          </div>
+          <ul class="phd-guidance-list">
+            <li>Divya Kolusu — circularly polarized antenna design based on CMA</li>
+            <li>Saranya Matta — dual-polarized high-gain antenna</li>
+            <li>M. Sai Debasish Patra — machine-learning-based CMA for antenna design</li>
+            <li>Dasari Hepziba — millimeter-wave antenna</li>
+            <li>Suresh — wearable and flexible antenna</li>
+            <li>Ramesh Vanga — AMC-backed wearable antenna design</li>
+          </ul>
+        </section>
         <div class="publication-tools">
           <label class="playlist-search" for="publication-search">
-            Search publications
-            <input id="publication-search" type="search" placeholder="Search title, author, year, or publisher">
+            <strong>Publications</strong>
+            <input id="publication-search" type="search" placeholder="Search title, author, year, or project">
           </label>
-          <p class="publication-count" id="publication-count" aria-live="polite">50 records</p>
         </div>
-        <div class="category-tabs" id="category-tabs" role="tablist" aria-label="Publication categories">
+        <div class="category-tabs" id="category-tabs" role="tablist" aria-label="Research categories">
           <button class="category-tab active" role="tab" aria-selected="true" data-category="all">All</button>
           <button class="category-tab" role="tab" aria-selected="false" data-category="journals">Journals</button>
           <button class="category-tab" role="tab" aria-selected="false" data-category="conferences">Conferences</button>
           <button class="category-tab" role="tab" aria-selected="false" data-category="patents">Patents</button>
+          <button class="category-tab" role="tab" aria-selected="false" data-category="projects">Projects</button>
         </div>
-        <p class="publication-note">Includes 42 Google Scholar records, two additional conference entries from the profile Publications page, and six registered design patents listed in the CV. Sorted newest first by publication year; four Scholar records lack enough source details to verify their category or publisher. Patent numbers and registration dates are not provided in the CV.</p>
-        <ol class="publication-list" id="publication-list" aria-label="Publications and registered patents"></ol>
+        <p class="publication-count" id="publication-count" aria-live="polite">53 records</p>
+        <ol class="publication-list" id="publication-list" aria-label="Research publications, patents, and projects"></ol>
         <div class="classes-footer">
           <p>For the latest citations and profile information, visit Google Scholar.</p>
           <a class="text-link" href="https://scholar.google.com/citations?user=sxYlvI0AAAAJ&hl=en" target="_blank" rel="noreferrer">Open Google Scholar <span aria-hidden="true">↗</span></a>
@@ -314,7 +335,10 @@
       ["Smart Automated billing System", "Sambhudutta Nanda", "", "", "patents", "Registered design patent", "Not applicable"],
       ["MULTI FUNCTION SMART POWER BANK WITH SAFETY AND CONNECTIVITY FEATURES", "Sambhudutta Nanda", "", "", "patents", "Registered design patent", "Not applicable"],
       ["MICROGREENS MONITORING AND GROWTH DETECTION SYSTEM", "Sambhudutta Nanda", "", "", "patents", "Registered design patent", "Not applicable"],
-      ["TRANSMITTER REMOTE FOR WEED DETECTION", "Sambhudutta Nanda", "", "", "patents", "Registered design patent", "Not applicable"]
+      ["TRANSMITTER REMOTE FOR WEED DETECTION", "Sambhudutta Nanda", "", "", "patents", "Registered design patent", "Not applicable"],
+      ["Fixing the technical snag in the indigenously developed borehole deviation survey system", "Mineral Exploration and Consultancy Limited (A Government of India Enterprise)", "", "", "projects", "Completed", ""],
+      ["Nano-satellite development", "VIT-AP University, Andhra Pradesh", "", "", "projects", "Ongoing", ""],
+      ["Design and development of rover for ISRO, IRoC-U", "ISRO", "2024", "", "projects", "Not specified in CV", ""]
     ];
 
     const publicationList = document.querySelector("#publication-list");
@@ -347,9 +371,11 @@
             ? "Details to verify"
             : category.charAt(0).toUpperCase() + category.slice(1);
 
-          const titleElement = document.createElement(category === "patents" ? "span" : "a");
+          const titleElement = document.createElement(
+            category === "patents" || category === "projects" ? "span" : "a"
+          );
           titleElement.className = "publication-title";
-          if (category !== "patents") {
+          if (category !== "patents" && category !== "projects") {
             titleElement.href = citationId
               ? `https://scholar.google.com/citations?view_op=view_citation&hl=en&user=sxYlvI0AAAAJ&citation_for_view=sxYlvI0AAAAJ:${citationId}`
               : "https://sites.google.com/view/snanda/publications?authuser=0";
@@ -362,7 +388,9 @@
           authorLine.className = "publication-authors";
           authorLine.textContent = category === "patents"
             ? `Inventor: ${authors}`
-            : authors;
+            : category === "projects"
+              ? `Organization: ${authors}`
+              : authors;
 
           const yearLabel = document.createElement("span");
           yearLabel.className = "publication-year";
@@ -370,19 +398,23 @@
 
           const publicationDetails = document.createElement("div");
           publicationDetails.className = "publication-details";
-          publicationDetails.append(yearLabel);
+          if (category !== "projects" || year) {
+            publicationDetails.append(yearLabel);
+          }
 
           if (source !== "Not listed by Google Scholar") {
             const sourceLine = document.createElement("p");
             sourceLine.className = "publication-source";
-            sourceLine.textContent = `${category === "patents" ? "Status" : "Publication"}: ${source}`;
+            sourceLine.textContent = `${category === "patents" || category === "projects" ? "Status" : "Publication"}: ${source}`;
             publicationDetails.append(sourceLine);
           }
 
-          const publisherLine = document.createElement("p");
-          publisherLine.className = "publication-publisher";
-          publisherLine.textContent = `Publisher: ${publisher}`;
-          publicationDetails.append(publisherLine);
+          if (category !== "projects") {
+            const publisherLine = document.createElement("p");
+            publisherLine.className = "publication-publisher";
+            publisherLine.textContent = `Publisher: ${publisher}`;
+            publicationDetails.append(publisherLine);
+          }
 
           item.append(categoryLabel, titleElement, authorLine, publicationDetails);
           publicationList.append(item);
@@ -394,19 +426,24 @@
         emptyItem.className = "publication-empty";
         emptyItem.textContent = filterCategory === "patents"
           ? "No patents match this search."
-          : filterCategory === "all"
-            ? "No records match this search."
-            : "No publications match this search.";
+          : filterCategory === "projects"
+            ? "No projects match this search."
+            : filterCategory === "all"
+              ? "No records match this search."
+              : "No publications match this search.";
         publicationList.append(emptyItem);
       }
 
       const publicationCount = document.querySelector("#publication-count");
       const totalInCategory = newestFirstPublications.filter(p => filterCategory === "all" || p[4] === filterCategory).length;
-      const countLabel = filterCategory === "all"
-        ? "records"
-        : filterCategory === "patents"
-          ? "patents"
-          : "publications";
+      const countLabels = {
+        all: "records",
+        journals: "journals",
+        conferences: "conferences",
+        patents: "patents",
+        projects: "projects"
+      };
+      const countLabel = countLabels[filterCategory];
       publicationCount.textContent = searchQuery
         ? `${visibleCount} of ${totalInCategory} ${countLabel}`
         : `${totalInCategory} ${countLabel}`;
