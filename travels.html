@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="Travel notes and academic highlights from the career of Sambhudutta Nanda, Ph.D., including IMS+RFIC 2016 in San Francisco and National Instruments Travel Fellowship 2015.">
+  <title>Travels — Sambhudutta Nanda, Ph.D.</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f5f0;
+      --surface: #fffefa;
+      --ink: #1d302d;
+      --muted: #64736e;
+      --line: #dedfd6;
+      --green: #2e5a4d;
+      --green-dark: #23483d;
+      --orange: #bc6848;
+      --pale-green: #e7eee8;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", Arial, sans-serif;
+      --page-width: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.7 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    :focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+    .wrap { width: min(var(--page-width), calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--green);
+      font-size: .73rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+    .section { padding: 104px 0; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 42px;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
+    h1 { margin-bottom: 20px; font-size: clamp(3.2rem, 7vw, 5.75rem); letter-spacing: -.055em; line-height: .99; }
+    h2 { margin-bottom: 0; font-size: clamp(2.4rem, 4vw, 3.5rem); letter-spacing: -.04em; line-height: 1.1; }
+    h3 { margin-bottom: 12px; font-size: 1.55rem; line-height: 1.2; }
+    .intro { max-width: 650px; color: var(--muted); font-size: 1.1rem; }
+
+    .site-header {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      border-bottom: 1px solid rgb(29 48 45 / 8%);
+      background: rgb(246 245 240 / 94%);
+      backdrop-filter: blur(14px);
+    }
+    .nav-row { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green);
+      color: white;
+      font: 700 .83rem var(--sans);
+      letter-spacing: .02em;
+    }
+    .brand-name { font: 600 .95rem var(--sans); }
+    .site-nav { display: flex; align-items: center; gap: 32px; }
+    .site-nav a { color: var(--muted); font-size: .9rem; text-decoration: none; transition: color .2s ease; }
+    .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--green-dark); }
+    .site-nav .nav-contact { color: var(--green); font-weight: 700; }
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 12px;
+      cursor: pointer;
+    }
+
+    .travels-section { background: var(--surface); }
+    .section-note { max-width: 360px; margin: 0; color: var(--muted); font-size: .93rem; }
+    .travel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .travel-card { overflow: hidden; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); transition: transform .2s ease, box-shadow .2s ease; }
+    .travel-art { position: relative; height: 190px; overflow: hidden; background: #e4e9e1; }
+    .travel-art::before, .travel-art::after { position: absolute; inset: auto -10% -55% -10%; height: 100%; border: 1px solid rgb(255 255 255 / 65%); border-radius: 50%; content: ""; transform: rotate(-9deg); }
+    .travel-art::after { inset: auto -20% -65% -15%; }
+    .travel-art-hills { background: linear-gradient(150deg, #e6e5d8, #b6c8b7); }
+    .travel-art-hills::before { bottom: -35%; background: #849b89; }
+    .travel-art-coast { background: linear-gradient(155deg, #e9e6d9 0 42%, #b8d2cf 42.2% 100%); }
+    .travel-art-coast::before { bottom: -57%; background: #5f9991; }
+    .travel-art-city { background: linear-gradient(145deg, #eadfce, #d0c4ae); }
+    .travel-art-city::before { bottom: -65%; background: #ad947a; }
+    .travel-art span { position: absolute; top: 15px; left: 16px; padding: 5px 9px; border-radius: 2px; background: rgb(255 254 250 / 83%); color: var(--green-dark); font-size: .7rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+    .travel-body { padding: 22px; }
+    .travel-body h3 { margin-bottom: 8px; }
+    .travel-location { margin-bottom: 13px; color: var(--orange); font-size: .78rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+    .travel-body p:last-child { margin-bottom: 0; color: var(--muted); font-size: .9rem; }
+
+    .site-footer { padding: 21px 0; background: #1c3c33; color: #b8c9bf; font-size: .79rem; }
+    .footer-row { display: flex; justify-content: space-between; gap: 20px; }
+    .site-footer p { margin: 0; }
+
+    @media (max-width: 800px) {
+      .section { padding: 78px 0; }
+      .travel-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(var(--page-width), calc(100% - 36px)); }
+      .nav-row { min-height: 68px; }
+      .menu-toggle { display: inline-flex; align-items: center; gap: 8px; }
+      .site-nav {
+        position: absolute;
+        top: calc(100% + 1px);
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 18px 15px;
+        border-bottom: 1px solid var(--line);
+        background: var(--paper);
+      }
+      .site-nav.is-open { display: flex; flex-direction: column; }
+      .site-nav a { padding: 11px 0; }
+      .section-heading { align-items: start; flex-direction: column; gap: 15px; margin-bottom: 30px; }
+      .travel-grid { grid-template-columns: 1fr; }
+      .footer-row { flex-direction: column; gap: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="index.html" aria-label="Go to the home page">
+        <span class="brand-mark" aria-hidden="true">SN</span>
+        <span class="brand-name">Sambhudutta Nanda</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span aria-hidden="true">☰</span><span>Menu</span>
+      </button>
+      <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="profile.html">Profile</a>
+        <a href="research.html">Publications</a>
+        <a href="classes.html">YouTube Classes</a>
+        <a href="travels.html" aria-current="page">Travels</a>
+        <a class="nav-contact" href="contact.html">Get in touch <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section travels-section" id="travels" aria-labelledby="travels-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Notes from the road</p>
+            <h2 id="travels-title">Travels & field notes</h2>
+          </div>
+          <p class="section-note">Academic travel highlights recorded in my CV. Add personal trip notes and photos as you like.</p>
+        </div>
+        <div class="travel-grid">
+          <article class="travel-card">
+            <div class="travel-art travel-art-city" role="img" aria-label="Abstract city illustration"><span>Academic highlight · 2016</span></div>
+            <div class="travel-body">
+              <p class="travel-location">San Francisco, California</p>
+              <h3>IMS + RFIC Student Sponsorship</h3>
+              <p>Selected for the Ph.D. Student Sponsorship Initiative at IMS + RFIC 2016.</p>
+            </div>
+          </article>
+          <article class="travel-card">
+            <div class="travel-art travel-art-hills" role="img" aria-label="Abstract travel illustration"><span>Travel fellowship · 2015</span></div>
+            <div class="travel-body">
+              <p class="travel-location">NCC · venue not listed</p>
+              <h3>National Instruments Travel Fellowship</h3>
+              <p>Selected for the National Instruments Travel Fellowship for NCC 2015. Add the venue and trip notes if you'd like to feature them.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>© <span id="current-year">2026</span> Sambhudutta Nanda. Made with curiosity.</p>
+      <p>Andhra Pradesh, India</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector("#primary-nav");
+
+    menuButton.addEventListener("click", () => {
+      const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isExpanded));
+      navigation.classList.toggle("is-open", !isExpanded);
+    });
+
+    navigation.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        menuButton.setAttribute("aria-expanded", "false");
+        navigation.classList.remove("is-open");
+      }
+    });
+
+    document.querySelector("#current-year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

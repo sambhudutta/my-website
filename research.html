@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="Publications of Sambhudutta Nanda, Ph.D. Journal articles, conference papers, and patents in antenna and microwave engineering, machine learning, and IoT.">
+  <title>Publications — Sambhudutta Nanda, Ph.D.</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f5f0;
+      --surface: #fffefa;
+      --ink: #1d302d;
+      --muted: #64736e;
+      --line: #dedfd6;
+      --green: #2e5a4d;
+      --green-dark: #23483d;
+      --orange: #bc6848;
+      --pale-green: #e7eee8;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", Arial, sans-serif;
+      --page-width: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.7 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    :focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+    .wrap { width: min(var(--page-width), calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--green);
+      font-size: .73rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+    .section { padding: 104px 0; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 42px;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
+    h1 { margin-bottom: 20px; font-size: clamp(3.2rem, 7vw, 5.75rem); letter-spacing: -.055em; line-height: .99; }
+    h2 { margin-bottom: 0; font-size: clamp(2.4rem, 4vw, 3.5rem); letter-spacing: -.04em; line-height: 1.1; }
+    h3 { margin-bottom: 12px; font-size: 1.55rem; line-height: 1.2; }
+    .intro { max-width: 650px; color: var(--muted); font-size: 1.1rem; }
+
+    .site-header {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      border-bottom: 1px solid rgb(29 48 45 / 8%);
+      background: rgb(246 245 240 / 94%);
+      backdrop-filter: blur(14px);
+    }
+    .nav-row { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green);
+      color: white;
+      font: 700 .83rem var(--sans);
+      letter-spacing: .02em;
+    }
+    .brand-name { font: 600 .95rem var(--sans); }
+    .site-nav { display: flex; align-items: center; gap: 32px; }
+    .site-nav a { color: var(--muted); font-size: .9rem; text-decoration: none; transition: color .2s ease; }
+    .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--green-dark); }
+    .site-nav .nav-contact { color: var(--green); font-weight: 700; }
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 12px;
+      cursor: pointer;
+    }
+
+    .research-section { background: var(--surface); }
+    .section-note { max-width: 360px; margin: 0; color: var(--muted); font-size: .93rem; }
+    .publication-tools { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin: 0 0 22px; flex-wrap: wrap; }
+    .publication-count { margin: 0 0 9px; color: var(--muted); font-size: .83rem; }
+    .category-tabs { display: flex; gap: 8px; margin-bottom: 22px; flex-wrap: wrap; }
+    .category-tab {
+      padding: 8px 16px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: .85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+    .category-tab:hover { border-color: var(--green); color: var(--green-dark); }
+    .category-tab.active { background: var(--green); border-color: var(--green); color: white; }
+    .publication-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+    .publication-card { display: flex; min-height: 210px; flex-direction: column; padding: 22px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); }
+    .publication-card[hidden] { display: none; }
+    .publication-title { color: var(--ink); font: 400 1.24rem/1.35 var(--serif); text-decoration: none; }
+    .publication-title:hover { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+    .publication-authors { margin: 14px 0 0; color: var(--muted); font-size: .84rem; line-height: 1.5; }
+    .publication-year { margin-top: auto; padding-top: 17px; color: var(--orange); font-size: .76rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .publication-category { display: inline-block; margin-bottom: 8px; padding: 2px 8px; border-radius: 3px; background: var(--pale-green); color: var(--green-dark); font-size: .7rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+    .classes-footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 30px; padding: 21px 24px; border-radius: 5px; background: var(--pale-green); }
+    .classes-footer p { margin: 0; color: var(--green-dark); font-size: .92rem; }
+    .text-link { color: var(--green-dark); font-size: .9rem; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+    .site-footer { padding: 21px 0; background: #1c3c33; color: #b8c9bf; font-size: .79rem; }
+    .footer-row { display: flex; justify-content: space-between; gap: 20px; }
+    .site-footer p { margin: 0; }
+
+    @media (max-width: 800px) {
+      .section { padding: 78px 0; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(var(--page-width), calc(100% - 36px)); }
+      .nav-row { min-height: 68px; }
+      .menu-toggle { display: inline-flex; align-items: center; gap: 8px; }
+      .site-nav {
+        position: absolute;
+        top: calc(100% + 1px);
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 18px 15px;
+        border-bottom: 1px solid var(--line);
+        background: var(--paper);
+      }
+      .site-nav.is-open { display: flex; flex-direction: column; }
+      .site-nav a { padding: 11px 0; }
+      .section-heading { align-items: start; flex-direction: column; gap: 15px; margin-bottom: 30px; }
+      .publication-tools { align-items: stretch; flex-direction: column; gap: 5px; }
+      .publication-count { margin-bottom: 0; }
+      .publication-list { grid-template-columns: 1fr; }
+      .classes-footer { align-items: flex-start; flex-direction: column; }
+      .footer-row { flex-direction: column; gap: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="index.html" aria-label="Go to the home page">
+        <span class="brand-mark" aria-hidden="true">SN</span>
+        <span class="brand-name">Sambhudutta Nanda</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span aria-hidden="true">☰</span><span>Menu</span>
+      </button>
+      <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="profile.html">Profile</a>
+        <a href="research.html" aria-current="page">Publications</a>
+        <a href="classes.html">YouTube Classes</a>
+        <a href="travels.html">Travels</a>
+        <a class="nav-contact" href="contact.html">Get in touch <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section research-section" id="publications" aria-labelledby="publications-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Scholarship & publications</p>
+            <h2 id="publications-title">Publications</h2>
+          </div>
+          <p class="section-note">Journal articles, conference papers, and patents. Select a title to view its Scholar record.</p>
+        </div>
+        <div class="publication-tools">
+          <label class="playlist-search" for="publication-search">
+            Search publications
+            <input id="publication-search" type="search" placeholder="Search title, author, or year">
+          </label>
+          <p class="publication-count" id="publication-count" aria-live="polite">40 publications</p>
+        </div>
+        <div class="category-tabs" id="category-tabs" role="tablist" aria-label="Publication categories">
+          <button class="category-tab active" role="tab" aria-selected="true" data-category="all">All</button>
+          <button class="category-tab" role="tab" aria-selected="false" data-category="journals">Journals</button>
+          <button class="category-tab" role="tab" aria-selected="false" data-category="conferences">Conferences</button>
+          <button class="category-tab" role="tab" aria-selected="false" data-category="patents">Patents</button>
+        </div>
+        <ol class="publication-list" id="publication-list" aria-label="Publications from Google Scholar"></ol>
+        <div class="classes-footer">
+          <p>For the latest citations and profile information, visit Google Scholar.</p>
+          <a class="text-link" href="https://scholar.google.com/citations?user=sxYlvI0AAAAJ&hl=en" target="_blank" rel="noreferrer">Open Google Scholar <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>© <span id="current-year">2026</span> Sambhudutta Nanda. Made with curiosity.</p>
+      <p>Andhra Pradesh, India</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector("#primary-nav");
+
+    menuButton.addEventListener("click", () => {
+      const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isExpanded));
+      navigation.classList.toggle("is-open", !isExpanded);
+    });
+
+    navigation.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        menuButton.setAttribute("aria-expanded", "false");
+        navigation.classList.remove("is-open");
+      }
+    });
+
+    // Publications data with categories
+    const publications = [
+      ["A linear-to-circular polarization conversion metasurface based wideband aperture coupled antenna", "R Swain, A Chatterjee, S Nanda, RK Mishra", "2020", "eQOLeE2rZwMC", "journals"],
+      ["Design of a dual band rectangular Microstrip Patch Antenna with DGS for wireless applications", "A Verma, D De, S Nanda, A Tripathy, PK Sahu", "2016", "qjMakFHDy7sC", "journals"],
+      ["Pac-man-shaped patch-driven broadband circularly polarized metasurface antenna with CMA-based quadruple-mode excitation", "DK Naik, DC Panda, R Swain, A Muduli, S Nanda", "2025", "5nxA0vEk-isC", "journals"],
+      ["Inverse artificial neural network modeling for metamaterial unit cell synthesis", "S Nanda, PK Sahu, RK Mishra", "2019", "W7OEmFMy1HYC", "journals"],
+      ["Metamaterial synthesis using a CAD model based on an evolutionary technique to improve the performance of TCAS antennas", "S Nanda, D De, PK Sahu, RK Mishra", "2019", "Tyk-4Ss8FVUC", "journals"],
+      ["FLANN-SM analysis of a unit cell", "S Nanda, PK Sahu, RK Mishra", "2019", "zYLM7Y9cAGgC", "journals"],
+      ["Developing and examining a compact dual band circularly polarized ultra-wideband antenna covering C-band and X-band applications", "D Kolusu, S Nanda", "2026", "qxL8FJ1GzNcC", "journals"],
+      ["Sustainable energy-driven P2P blockchain system for tracking EV performance and maintenance", "S Odnala, NR Pradhan, SD Nanda", "2025", "_kc_bZDykSQC", "journals"],
+      ["Evolutionary Technique Based CAD Model for Microstrip Antenna Synthesis", "S Nanda, C Das, PK Sahu, RK Mishra", "2017", "UeHWp8X0CEIC", "journals"],
+      ["Efficient Compiler Design for a Geometric Shape Domain-Specific Language: Emphasizing Abstraction and Optimization Techniques", "P Gupta, T ManiKiran, M Purushotham, LJ Suriya, RN Venkata, S Nanda", "2024", "0EnyYjriUFMC", "journals"],
+      ["A compact UWB Monopole Antenna for GPS, LTE and Satellite application with Hybrid Polarization", "S Nanda, P Upadhyay", "2023", "Se3iqnhoufwC", "journals"],
+      ["A Low RCS Meta-reflector", "R Swain, RK Mishra, RK Mishra, S Nanda, RK Parida", "2019", "ufrVoPGSRksC", "journals"],
+      ["IANN Method for Synthesis of Metamaterials", "S Nanda, A Tripathy, PK Sahu, RK Mishra", "2016", "Y0pCki6q_DkC", "journals"],
+      ["Compact Slot-Loaded UWB Microstrip Antenna with Finite Ground Plane", "B Anitha, M Manikanta, B Roy, S Nanda", "2025", "4DMP91E08xMC", "journals"],
+      ["Dual-band monopole antenna design for low profile iot and medical applications", "PY Sekhar, TVS Karthik, K Agrawal, MSD Patra, S Nanda", "2025", "YOwf2qJgpHMC", "journals"],
+      ["Antenna design with high gain and efficiency for millimeter wave applications", "HR Dasari, S Nanda", "2025", "ULOm3_A8WrAC", "journals"],
+      ["A CPW Fed Dual Band High Frequency Antenna for IoT Applications", "D Kolusu, MSD Patra, S Nanda", "2025", "KlAtU1dfN6UC", "journals"],
+      ["Evolutionary Techniques for EM Device synthesis", "S Nanda, R Swain, RK Mishra, PK Sahu, RK Mishra", "2019", "_FxGoFyzp5QC", "journals"],
+      ["Triple-Band Monopole Clothing-Compatible Wearable Antenna for Sub-6 GHz Applications", "S Pothuraju, S Nanda", "2026", "mB3voiENLucC", "journals"],
+      ["Characteristics mode inspired ultra-wideband low-profile antenna with hybrid mode excitation for S, C, X and Ku-band applications", "MSD Patra, S Nanda", "2026", "hFOr9nPyWt4C", "journals"],
+      ["Design of a slotted bowtie dual-polarized antenna for Sub-6 GHz multi-service wireless applications", "S Matta, S Nanda", "2026", "-f6ydRqryjwC", "journals"],
+      ["Design and Analysis of a Dual-Polarized Wideband Inverted Dipole Bowtie Base Station Antenna for 5G Applications.", "S Matta, S Nanda", "2026", "7PzlFSSx8tAC", "journals"],
+      ["Design and Implementation of High Gain Dual-Polarized Antenna For Sub-6GHz Applications", "MSD Patra, S Nanda", "2026", "ZeXyd9-uunAC", "journals"],
+      ["Compact Slot-Loaded UWB Microstrip Antenna with Finite Ground Plane", "SN B Anitha, Mannam Manikanta, Bappadittya Roy", "2026", "QIV2ME_5wuYC", "journals"],
+      ["Dual-Band Monopole Clothing-Compatible Wearable Antenna for Sub-6GHz Application", "MM Suresh Pothuraju, Shambhudutta Nanda, Bappadittya Roy", "2026", "9ZlFYXVOiuMC", "journals"],
+      ["A Compact Four-Port MIMO Antenna with Parasitic Decoupling Structures for Enhanced Isolation in ISM and Wi-Fi Applications", "SN Ajay Kumar Maddirala, J Prasanth Kumar, Bappadittya Roy", "2026", "mVmsd5A6BfQC", "journals"],
+      ["Characteristics Mode Analysis Based Antenna Design With Partial Ground For UWB Applications", "S Upadhyay, MSD Patra, S Nanda, B Roy", "2025", "hC7cP41nSMkC", "journals"],
+      ["A Compact MIMO Antenna with Enhanced Diversity for ISM and Wi-Fi Applications", "AK Maddirala, JP Kumar, B Roy, E Martinez-de-Rioja, S Nanda", "2025", "qUcmZB5y_30C", "journals"],
+      ["Dual-Band Monopole Clothing-Compatible Wearable Antenna for Sub-6GHz Application", "S Pothuraju, S Nanda, B Roy, M Mahesh", "2025", "Wp0gIr-vW9MC", "journals"],
+      ["A Compact Four-Port MIMO Antenna with Parasitic Decoupling Structures for Enhanced Isolation in ISM and Wi-Fi Applications", "AK Maddirala, JP Kumar, B Roy, S Nanda", "2025", "aqlVkmm33-oC", "journals"],
+      ["Design of Dual Band Antenna Using CMA for IEEE 802.11 a and Wi-Fi Applications", "MSD Patra, S Nanda", "2025", "L8Ckcad2t8MC", "journals"],
+      ["Reducing Cognitive Load in Remote Navigation through Adaptive Heading Mapping", "VG Raviteja Attaluri, Mahesh Miriyala, Sambhudutta Nanda", "2025", "dhFuZR0502QC", "conferences"],
+      ["Dual-Polarized High Directivity and Wideband Cruciform Patch Antenna for Base Station Applications", "MSD Patra, S Nanda", "2025", "Zph67rFs4hoC", "journals"],
+      ["Dual-Polarized Broadband Inverted Dipole Antenna Design for Base Station Applications", "S Matta, S Nanda, R Swain, DK Mohapatra", "2024", "8k81kl-MbHgC", "journals"],
+      ["A Sub Tera-Hz Antenna for 5G Applications", "S Nanda, B Roy", "2024", "kNdYIx-mwKoC", "journals"],
+      ["A Meta Surface Material Based Patch Antenna for Future Wireless Sensor Space Craft 5G Systems", "VR Rentapalli, B Roy, S Nanda", "2024", "3fE2CSJIrl8C", "journals"],
+      ["Surrogate-based model for metamaterial synthesis", "S Nanda, PK Sahu, RK Mishra", "2021", "roLk4NBRz8UC", "journals"],
+      ["Analysis and Synthesis of Magnetically Negative (MNG) Material using Softcomputing Techniques", "S Nanda", "2020", "UebtZRa9Y70C", "journals"],
+      ["DE-CAD Model for Microstrip Antenna Synthesis", "S Nanda, RK Mishra, PK Sahu", "2017", "2osOgNQ5qMEC", "journals"],
+      ["A Low-Profile High Gain Dual Polarized Antenna Using Characteristics Mode Analysis", "M PATRA, S NANDA", "", "M3ejUd6NZC8C", "journals"]
+    ];
+
+    const publicationList = document.querySelector("#publication-list");
+    let publicationItems = [];
+
+    function renderPublications(filterCategory = "all", searchQuery = "") {
+      publicationList.innerHTML = "";
+      publicationItems = [];
+      let visibleCount = 0;
+
+      for (const [title, authors, year, citationId, category] of publications) {
+        const matchesCategory = filterCategory === "all" || category === filterCategory;
+        const matchesSearch = searchQuery === "" || 
+          title.toLocaleLowerCase().includes(searchQuery) ||
+          authors.toLocaleLowerCase().includes(searchQuery) ||
+          year.toLocaleLowerCase().includes(searchQuery);
+
+        if (matchesCategory && matchesSearch) {
+          visibleCount++;
+          const item = document.createElement("li");
+          item.className = "publication-card";
+          item.dataset.category = category;
+
+          const categoryLabel = document.createElement("span");
+          categoryLabel.className = "publication-category";
+          categoryLabel.textContent = category.charAt(0).toUpperCase() + category.slice(1);
+
+          const titleLink = document.createElement("a");
+          titleLink.className = "publication-title";
+          titleLink.href = `https://scholar.google.com/citations?view_op=view_citation&hl=en&user=sxYlvI0AAAAJ&citation_for_view=sxYlvI0AAAAJ:${citationId}`;
+          titleLink.target = "_blank";
+          titleLink.rel = "noreferrer";
+          titleLink.textContent = title;
+
+          const authorLine = document.createElement("p");
+          authorLine.className = "publication-authors";
+          authorLine.textContent = authors;
+
+          const yearLabel = document.createElement("span");
+          yearLabel.className = "publication-year";
+          yearLabel.textContent = year || "Year not listed";
+
+          item.append(categoryLabel, titleLink, authorLine, yearLabel);
+          publicationList.append(item);
+          publicationItems.push(item);
+        }
+      }
+
+      const publicationCount = document.querySelector("#publication-count");
+      const totalInCategory = publications.filter(p => filterCategory === "all" || p[4] === filterCategory).length;
+      publicationCount.textContent = searchQuery
+        ? `${visibleCount} of ${totalInCategory} publications`
+        : `${totalInCategory} publications`;
+    }
+
+    // Initial render
+    renderPublications();
+
+    // Category tabs
+    const categoryTabs = document.querySelectorAll(".category-tab");
+    let activeCategory = "all";
+
+    categoryTabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        activeCategory = tab.dataset.category;
+        categoryTabs.forEach(t => {
+          t.classList.toggle("active", t.dataset.category === activeCategory);
+          t.setAttribute("aria-selected", t.dataset.category === activeCategory);
+        });
+        const searchQuery = document.querySelector("#publication-search").value.trim().toLocaleLowerCase();
+        renderPublications(activeCategory, searchQuery);
+      });
+    });
+
+    // Search
+    const publicationSearch = document.querySelector("#publication-search");
+    publicationSearch.addEventListener("input", () => {
+      const query = publicationSearch.value.trim().toLocaleLowerCase();
+      renderPublications(activeCategory, query);
+    });
+
+    document.querySelector("#current-year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="Profile of Sambhudutta Nanda, Ph.D., Associate Professor at VIT-AP University. Research interests include microwave device and antenna design, machine learning, and IoT.">
+  <title>Profile — Sambhudutta Nanda, Ph.D.</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f5f0;
+      --surface: #fffefa;
+      --ink: #1d302d;
+      --muted: #64736e;
+      --line: #dedfd6;
+      --green: #2e5a4d;
+      --green-dark: #23483d;
+      --orange: #bc6848;
+      --pale-green: #e7eee8;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", Arial, sans-serif;
+      --page-width: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.7 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    :focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+    .wrap { width: min(var(--page-width), calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--green);
+      font-size: .73rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+    .section { padding: 104px 0; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 42px;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
+    h1 { margin-bottom: 20px; font-size: clamp(3.2rem, 7vw, 5.75rem); letter-spacing: -.055em; line-height: .99; }
+    h2 { margin-bottom: 0; font-size: clamp(2.4rem, 4vw, 3.5rem); letter-spacing: -.04em; line-height: 1.1; }
+    h3 { margin-bottom: 12px; font-size: 1.55rem; line-height: 1.2; }
+    .intro { max-width: 650px; color: var(--muted); font-size: 1.1rem; }
+
+    .site-header {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      border-bottom: 1px solid rgb(29 48 45 / 8%);
+      background: rgb(246 245 240 / 94%);
+      backdrop-filter: blur(14px);
+    }
+    .nav-row { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green);
+      color: white;
+      font: 700 .83rem var(--sans);
+      letter-spacing: .02em;
+    }
+    .brand-name { font: 600 .95rem var(--sans); }
+    .site-nav { display: flex; align-items: center; gap: 32px; }
+    .site-nav a { color: var(--muted); font-size: .9rem; text-decoration: none; transition: color .2s ease; }
+    .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--green-dark); }
+    .site-nav .nav-contact { color: var(--green); font-weight: 700; }
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 12px;
+      cursor: pointer;
+    }
+
+    .profile-section { background: var(--surface); }
+    .profile-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 80px; }
+    .profile-aside { padding-top: 4px; }
+    .profile-aside .eyebrow { margin-bottom: 16px; }
+    .profile-copy { max-width: 690px; color: var(--muted); }
+    .profile-copy p { margin-bottom: 18px; }
+    .focus-list { display: flex; flex-wrap: wrap; gap: 9px; margin: 25px 0 0; padding: 0; list-style: none; }
+    .focus-list li { padding: 7px 12px; border: 1px solid var(--line); border-radius: 100px; color: var(--green-dark); font-size: .83rem; }
+    .profile-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 38px; margin-top: 37px; padding-top: 25px; border-top: 1px solid var(--line); }
+    .meta-label { display: block; margin-bottom: 3px; color: var(--muted); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
+    .meta-value { font-size: .94rem; font-weight: 600; }
+
+    .site-footer { padding: 21px 0; background: #1c3c33; color: #b8c9bf; font-size: .79rem; }
+    .footer-row { display: flex; justify-content: space-between; gap: 20px; }
+    .site-footer p { margin: 0; }
+
+    @media (max-width: 800px) {
+      .section { padding: 78px 0; }
+      .profile-grid { gap: 42px; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(var(--page-width), calc(100% - 36px)); }
+      .nav-row { min-height: 68px; }
+      .menu-toggle { display: inline-flex; align-items: center; gap: 8px; }
+      .site-nav {
+        position: absolute;
+        top: calc(100% + 1px);
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 18px 15px;
+        border-bottom: 1px solid var(--line);
+        background: var(--paper);
+      }
+      .site-nav.is-open { display: flex; flex-direction: column; }
+      .site-nav a { padding: 11px 0; }
+      .section-heading { align-items: start; flex-direction: column; gap: 15px; margin-bottom: 30px; }
+      .profile-grid { grid-template-columns: 1fr; gap: 25px; }
+      .profile-meta { gap: 18px; }
+      .footer-row { flex-direction: column; gap: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="index.html" aria-label="Go to the home page">
+        <span class="brand-mark" aria-hidden="true">SN</span>
+        <span class="brand-name">Sambhudutta Nanda</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span aria-hidden="true">☰</span><span>Menu</span>
+      </button>
+      <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="profile.html" aria-current="page">Profile</a>
+        <a href="research.html">Publications</a>
+        <a href="classes.html">YouTube Classes</a>
+        <a href="travels.html">Travels</a>
+        <a class="nav-contact" href="contact.html">Get in touch <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section profile-section" id="profile" aria-labelledby="profile-title">
+      <div class="wrap profile-grid">
+        <div class="profile-aside">
+          <p class="eyebrow">A little about me</p>
+          <h2 id="profile-title">Curiosity in<br>the classroom<br>and beyond.</h2>
+        </div>
+        <div class="profile-copy">
+          <p>I'm Sambhudutta Nanda, Ph.D., an Associate Professor (Grade-I) at VIT-AP University, Andhra Pradesh. My research interests include microwave device and antenna design, machine learning, and the Internet of Things (IoT).</p>
+          <p>My teaching and training have included antenna and microwave device design, aircraft collision avoidance systems, and LaTeX documentation. I have also contributed to projects involving an indigenously developed borehole deviation survey system, nano-satellite development, and an ISRO IRoC-U rover.</p>
+          <ul class="focus-list" aria-label="Focus areas">
+            <li>Antenna & microwave design</li>
+            <li>Machine learning</li>
+            <li>Internet of Things</li>
+          </ul>
+          <div class="profile-meta">
+            <div><span class="meta-label">Based in</span><span class="meta-value">Andhra Pradesh, India</span></div>
+            <div><span class="meta-label">Affiliation</span><span class="meta-value">VIT-AP University</span></div>
+            <div><span class="meta-label">Experience</span><span class="meta-value">7 years in teaching</span></div>
+            <div><span class="meta-label">Doctorate</span><span class="meta-value">NIT Rourkela, 2020</span></div>
+          </div>
+          <p class="education-note"><strong>Education:</strong> Ph.D., NIT Rourkela (2020) · M.Tech, Berhampur University (2014) · B.Tech, BPUT (2012).</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>© <span id="current-year">2026</span> Sambhudutta Nanda. Made with curiosity.</p>
+      <p>Andhra Pradesh, India</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector("#primary-nav");
+
+    menuButton.addEventListener("click", () => {
+      const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isExpanded));
+      navigation.classList.toggle("is-open", !isExpanded);
+    });
+
+    navigation.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        menuButton.setAttribute("aria-expanded", "false");
+        navigation.classList.remove("is-open");
+      }
+    });
+
+    document.querySelector("#current-year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

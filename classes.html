@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="YouTube classes by Sambhudutta Nanda, Ph.D. Browse 31 playlists and courses on antenna design, microwave engineering, Python, IoT, digital logic, and more.">
+  <title>YouTube Classes — Sambhudutta Nanda, Ph.D.</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f5f0;
+      --surface: #fffefa;
+      --ink: #1d302d;
+      --muted: #64736e;
+      --line: #dedfd6;
+      --green: #2e5a4d;
+      --green-dark: #23483d;
+      --orange: #bc6848;
+      --pale-green: #e7eee8;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", Arial, sans-serif;
+      --page-width: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.7 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    :focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+    .wrap { width: min(var(--page-width), calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--green);
+      font-size: .73rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+    .section { padding: 104px 0; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 42px;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
+    h1 { margin-bottom: 20px; font-size: clamp(3.2rem, 7vw, 5.75rem); letter-spacing: -.055em; line-height: .99; }
+    h2 { margin-bottom: 0; font-size: clamp(2.4rem, 4vw, 3.5rem); letter-spacing: -.04em; line-height: 1.1; }
+    h3 { margin-bottom: 12px; font-size: 1.55rem; line-height: 1.2; }
+    .intro { max-width: 650px; color: var(--muted); font-size: 1.1rem; }
+
+    .site-header {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      border-bottom: 1px solid rgb(29 48 45 / 8%);
+      background: rgb(246 245 240 / 94%);
+      backdrop-filter: blur(14px);
+    }
+    .nav-row { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green);
+      color: white;
+      font: 700 .83rem var(--sans);
+      letter-spacing: .02em;
+    }
+    .brand-name { font: 600 .95rem var(--sans); }
+    .site-nav { display: flex; align-items: center; gap: 32px; }
+    .site-nav a { color: var(--muted); font-size: .9rem; text-decoration: none; transition: color .2s ease; }
+    .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--green-dark); }
+    .site-nav .nav-contact { color: var(--green); font-weight: 700; }
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 12px;
+      cursor: pointer;
+    }
+
+    .classes-section { background: var(--paper); }
+    .section-note { max-width: 360px; margin: 0; color: var(--muted); font-size: .93rem; }
+    .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .class-card {
+      min-height: 315px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--surface);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .playlist-thumbnail-link { display: block; overflow: hidden; aspect-ratio: 16 / 9; background: var(--pale-green); }
+    .playlist-thumbnail { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .class-card[hidden] { display: none; }
+    .class-card:hover { transform: translateY(-4px); box-shadow: 0 16px 38px rgb(29 48 45 / 7%); }
+    .card-topline { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin: 0 20px 10px; padding-top: 16px; }
+    .card-index { color: var(--orange); font: 400 1.3rem var(--serif); }
+    .card-kind { color: var(--muted); font-size: .74rem; letter-spacing: .07em; text-transform: uppercase; }
+    .class-card h3 { margin: 0 20px 16px; }
+    .class-card p { margin: 0 20px 16px; color: var(--muted); font-size: .91rem; }
+    .topic-label { margin-top: auto; padding-top: 15px; border-top: 1px solid var(--line); color: var(--green); font-size: .82rem; font-weight: 650; }
+    .class-card a.topic-label { margin: auto 20px 0; padding: 13px 0 18px; text-decoration: none; }
+    .class-card a.topic-label:hover { color: var(--orange); }
+    .playlist-tools { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin: 0 0 22px; }
+    .playlist-search { display: grid; gap: 5px; width: min(100%, 340px); color: var(--muted); font-size: .78rem; font-weight: 650; }
+    .playlist-search input { min-height: 43px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); font: inherit; font-size: .9rem; }
+    .playlist-count { margin: 0 0 9px; color: var(--muted); font-size: .83rem; }
+    .classes-footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 30px; padding: 21px 24px; border-radius: 5px; background: var(--pale-green); }
+    .classes-footer p { margin: 0; color: var(--green-dark); font-size: .92rem; }
+    .text-link { color: var(--green-dark); font-size: .9rem; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+    .site-footer { padding: 21px 0; background: #1c3c33; color: #b8c9bf; font-size: .79rem; }
+    .footer-row { display: flex; justify-content: space-between; gap: 20px; }
+    .site-footer p { margin: 0; }
+
+    @media (max-width: 800px) {
+      .section { padding: 78px 0; }
+      .card-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(var(--page-width), calc(100% - 36px)); }
+      .nav-row { min-height: 68px; }
+      .menu-toggle { display: inline-flex; align-items: center; gap: 8px; }
+      .site-nav {
+        position: absolute;
+        top: calc(100% + 1px);
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 18px 15px;
+        border-bottom: 1px solid var(--line);
+        background: var(--paper);
+      }
+      .site-nav.is-open { display: flex; flex-direction: column; }
+      .site-nav a { padding: 11px 0; }
+      .section-heading { align-items: start; flex-direction: column; gap: 15px; margin-bottom: 30px; }
+      .playlist-tools { align-items: stretch; flex-direction: column; gap: 5px; }
+      .playlist-search { width: 100%; }
+      .playlist-count { margin-bottom: 0; }
+      .card-grid { grid-template-columns: 1fr; }
+      .class-card { min-height: 315px; }
+      .classes-footer { align-items: flex-start; flex-direction: column; }
+      .footer-row { flex-direction: column; gap: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="index.html" aria-label="Go to the home page">
+        <span class="brand-mark" aria-hidden="true">SN</span>
+        <span class="brand-name">Sambhudutta Nanda</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span aria-hidden="true">☰</span><span>Menu</span>
+      </button>
+      <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="profile.html">Profile</a>
+        <a href="research.html">Publications</a>
+        <a href="classes.html" aria-current="page">YouTube Classes</a>
+        <a href="travels.html">Travels</a>
+        <a class="nav-contact" href="contact.html">Get in touch <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section classes-section" id="classes" aria-labelledby="classes-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Learn along with me</p>
+            <h2 id="classes-title">YouTube classes</h2>
+          </div>
+          <p class="section-note">Browse all playlists and courses currently listed on my YouTube channel.</p>
+        </div>
+        <div class="playlist-tools">
+          <label class="playlist-search" for="playlist-search">
+            Search playlists
+            <input id="playlist-search" type="search" placeholder="Try 'antenna', 'Python', or 'IoT'">
+          </label>
+          <p class="playlist-count" id="playlist-count" aria-live="polite">31 playlists and courses</p>
+        </div>
+        <div class="card-grid" id="playlist-grid">
+          <article class="class-card">
+            <div class="card-topline"><span class="card-index">01</span><span class="card-kind">Playlist</span></div>
+            <h3>COA- Computer Architecture and Organisation</h3>
+            <a class="topic-label" href="https://www.youtube.com/playlist?list=PLSqkx2qJL7qA" target="_blank" rel="noreferrer">Open playlist <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="class-card">
+            <div class="card-topline"><span class="card-index">02</span><span class="card-kind">Playlist</span></div>
+            <h3>VIVADO - Verilog Logic Design Series Digital Circuit Simulation Tutorials</h3>
+            <p>Learn Verilog HDL and simulate digital logic circuits with Vivado, including testbenches, waveforms, and common logic gates.</p>
+            <a class="topic-label" href="https://www.youtube.com/playlist?list=PL_6QR94iYxAUtTRdt5kIBKYoFB98wB9r7" target="_blank" rel="noreferrer">Open playlist <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="class-card">
+            <div class="card-topline"><span class="card-index">03</span><span class="card-kind">Playlist</span></div>
+            <h3>Class 10 Linear Equations in Odia | ସରଳ ସମୀକରଣ</h3>
+            <a class="topic-label" href="https://www.youtube.com/playlist?list=PL_6QR94iYxAUasOlyia5-8rLeXEbaL-FB" target="_blank" rel="noreferrer">Open playlist <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="class-card">
+            <div class="card-topline"><span class="card-index">04</span><span class="card-kind">Playlist</span></div>
+            <h3>CLass X Chemistry || 10th Chemistry Classes</h3>
+            <a class="topic-label" href="https://www.youtube.com/playlist?list=PL_6QR94iYxAXuSsiDm3x47PggcJ_sDv9I" target="_blank" rel="noreferrer">Open playlist <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="class-card">
+            <div class="card-topline"><span class="card-index">05</span><span class="card-kind">Playlist</span></div>
+            <h3>Class X Mathematics</h3>
+            <a class="topic-label" href="https://www.youtube.com/playlist?list=PL_6QR94iYxAUuzaTJznQXRX3zoVrR7cUm" target="_blank" rel="noreferrer">Open playlist <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="class-card">
+            <div class="card-topline"><span class="card-index">06</span><span class="card-kind">Playlist</span></div>
+            <h3>ପାଇଥନ ଓଡିଆ ରେ (Python in Odia)</h3>
+            <a class="topic-label" href="https://www.youtube.com/playlist?list=PL_6QR94iYxAUN-qts2JuTK8whHnCDZsdi" target="_blank" rel="noreferrer">Open playlist <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="class-card">
+            <div class="card-topline"><span class="card-index">07</span><span class="card-kind">Course</span></div>
+            <h3>Multisim</h3>
+            <a class="topic-label" href="https://www.youtube.com/playlist?list=PL_6QR94iYxAUWy5M3SNLcl8p9IZj5IhSE" target="_blank" rel="noreferrer">Open course <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="class-card">
+            <div class="card-topline"><span class="card-index">08</span><span class="card-kind">Course</span></div>
+            <h3>MATLAB Tutorials</h3>
+            <a class="topic-label" href="https://www.youtube.com/playlist?list=PL_6QR94iYxAWmapTRHDFKZ2EhZz0UFkbm" target="_blank" rel="noreferrer">Open course <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="class-card">
+            <div class="card-topline"><span class="card-index">09</span><span class="card-kind">Playlist</span></div>
+            <h3>3rd International Workshop on RF and MICROWAVE Components</h3>
+            <a class="topic-label" href="https://www.youtube.com/playlist?list=PL_6QR94iYxAXwoEmZ14Ywbm5IfF3P2gzW" target="_blank" rel="noreferrer">Open playlist <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="class-card">
+            <div class="card-topline"><span class="card-index">10</span><span class="card-kind">Course</span></div>
+            <h3>Digital Logic Design</h3>
+            <a class="topic-label" href="https://www.youtube.com/playlist?list=PL_6QR94iYxAUjpo9zP8a5ObTrw4rDNj9i" target="_blank" rel="noreferrer">Open course <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="class-card">
+            <div class="card-topline"><span class="card-index">11</span><span class="card-kind">Course</span></div>
+            <h3>MOSFET LOGIC FAMILIES</h3>
+            <a class="topic-label" href="https://www.youtube.com/playlist?list=PL_6QR94iYxAUTw8uLJ0ogW2VnL0-dkMCh" target="_blank" rel="noreferrer">Open course <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="class-card">
+            <div class="card-topline"><span class="card-index">12</span><span class="card-kind">Course</span></div>
+            <h3>Diode Applications (Clipper and Clamper)</h3>
+            <a class="topic-label" href="https://www.youtube.com/playlist?list=PL_6QR94iYxAV9W_aRqdqaL2zmu14woEoE" target="_blank" rel="noreferrer">Open course <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="class-card">
+            <div class="card-topline"><span class="card-index">13</span><span class="card-kind">Course</span></div>
+            <h3>AC Circuit Analysis</h3>
+            <a class="topic-label" href="https://www.youtube.com/playlist?list=PL_6QR94iYxAV-imibyRRvlbYnJ59rdO9K" target="_blank" rel="noreferrer">Open course <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="class-card">
+            <div class="card-topline"><span class="card-index">14</span><span class="card-kind">Course</span></div>
+            <h3>DC Network Analysis</h3>
+            <a class="topic-label" href="https://www.youtube.com/playlist?list=PL_6QR94iYxAVPyzvWHLjGznAMQOGy5Pw1" target="_blank" rel="noreferrer">Open course <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="class-card">
+            <div class="card-topline"><span class="card-index">15</span><span class="card-kind">Course</span></div>
+            <h3>Microwave Engineering</h3>
+            <a class="topic-label" href="https://www.youtube.com/playlist?list=PL_6QR94iYxAXTKbdfYuoA-coeRCfk8jBY" target="_blank" rel="noreferrer">Open course <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="class-card">
+            <div class="card-topline"><span class="card-index">16</span><span class="card-kind">Playlist</span></div>
+            <h3>Workshop on FPGA</h3>
+            <a class="topic-label" href="https://www.youtube.com/playlist?list=PL_6QR94iYxAWRr5X9jSncG1xdSWmXloFh" target="_blank" rel="noreferrer">Open playlist <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="class-card">
+            <div class="card-topline"><span class="card-index">17</span><span class="card-kind">Playlist</span></div>
+            <h3>Antenna Design and Simulation</h3>
+            <a class="topic-label" href="https://www.youtube.com/playlist?list=PL_6QR94iYxAXMbwbispFu9uKr4UUDwkCr" target="_blank" rel="noreferrer">Open playlist <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="class-card">
+            <div class="card-topline"><span class="card-index">18</span><span class="card-kind">Course</span></div>
+            <h3>Python for Beginners</h3>
+            <a class="topic-label" href="https://www.youtube.com/playlist?list=PL_6QR94iYxAWWMhKKv47naHBhmvACA3k9" target="_blank" rel="noreferrer">Open course <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="class-card">
+            <div class="card-topline"><span class="card-index">19</span><span class="card-kind">Playlist</span></div>
+            <h3>Vector Calculus</h3>
+            <a class="topic-label" href="https://www.youtube.com/playlist?list=PL_6QR94iYxAURgWpRArWHMMbRGeHViQJV" target="_blank" rel="noreferrer">Open playlist <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="class-card">
+            <div class="card-topline"><span class="card-index">20</span><span class="card-kind">Course</span></div>
+            <h3>Electromagnetic wave propagation</h3>
+            <a class="topic-label" href="https://www.youtube.com/playlist?list=PL_6QR94iYxAUu-nq9aN_3xq90qvtnR_CI" target="_blank" rel="noreferrer">Open course <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="class-card">
+            <div class="card-topline"><span class="card-index">21</span><span class="card-kind">Playlist</span></div>
+            <h3>AWS for beginners</h3>
+            <a class="topic-label" href="https://www.youtube.com/playlist?list=PL_6QR94iYxAUlqdyMeGwMqta4gcDeYCJ_" target="_blank" rel="noreferrer">Open playlist <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="class-card">
+            <div class="card-topline"><span class="card-index">22</span><span class="card-kind">Course</span></div>
+            <h3>Microwave Transmission line</h3>
+            <a class="topic-label" href="https://www.youtube.com/playlist?list=PL_6QR94iYxAV-tJMe9Q1WP99Y_yJ--y9I" target="_blank" rel="noreferrer">Open course <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="class-card">
+            <div class="card-topline"><span class="card-index">23</span><span class="card-kind">Playlist</span></div>
+            <h3>IoT</h3>
+            <a class="topic-label" href="https://www.youtube.com/playlist?list=PL_6QR94iYxAWN1XlhVhxnlQy9ghXvqf7I" target="_blank" rel="noreferrer">Open playlist <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="class-card">
+            <div class="card-topline"><span class="card-index">24</span><span class="card-kind">Playlist</span></div>
+            <h3>IoT Experiments</h3>
+            <a class="topic-label" href="https://www.youtube.com/playlist?list=PL_6QR94iYxAXMgOhNptZYiYw0WpdbEDjt" target="_blank" rel="noreferrer">Open playlist <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="class-card">
+            <div class="card-topline"><span class="card-index">25</span><span class="card-kind">Playlist</span></div>
+            <h3>5 Day STC-ETIEC-2121-MITS</h3>
+            <a class="topic-label" href="https://www.youtube.com/playlist?list=PL_6QR94iYxAVfxH5dy3nCxIlh0TNAiTyv" target="_blank" rel="noreferrer">Open playlist <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="class-card">
+            <div class="card-topline"><span class="card-index">26</span><span class="card-kind">Playlist</span></div>
+            <h3>Python</h3>
+            <a class="topic-label" href="https://www.youtube.com/playlist?list=PL_6QR94iYxAXaBjuF7ERyFoLhlcljiN5b" target="_blank" rel="noreferrer">Open playlist <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="class-card">
+            <div class="card-topline"><span class="card-index">27</span><span class="card-kind">Playlist</span></div>
+            <h3>Guest Lecture</h3>
+            <a class="topic-label" href="https://www.youtube.com/playlist?list=PL_6QR94iYxAWabZAkYaCwSpcFV6NnjTN9" target="_blank" rel="noreferrer">Open playlist <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="class-card">
+            <div class="card-topline"><span class="card-index">28</span><span class="card-kind">Playlist</span></div>
+            <h3>Electromagnetic Theory and Wave Propagation</h3>
+            <a class="topic-label" href="https://www.youtube.com/playlist?list=PL_6QR94iYxAWsH8v8bWX7c_EZwQhkowVT" target="_blank" rel="noreferrer">Open playlist <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="class-card">
+            <div class="card-topline"><span class="card-index">29</span><span class="card-kind">Playlist</span></div>
+            <h3>LOGIC GATES</h3>
+            <a class="topic-label" href="https://www.youtube.com/playlist?list=PL_6QR94iYxAWcKRY_yHTVbMF1dwphMpCD" target="_blank" rel="noreferrer">Open playlist <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="class-card">
+            <div class="card-topline"><span class="card-index">30</span><span class="card-kind">Playlist</span></div>
+            <h3>AICTE PRERANA || MITS, AP</h3>
+            <a class="topic-label" href="https://www.youtube.com/playlist?list=PL_6QR94iYxAXt26S4YMIMRgzflWBRE5Gf" target="_blank" rel="noreferrer">Open playlist <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="class-card">
+            <div class="card-topline"><span class="card-index">31</span><span class="card-kind">Playlist</span></div>
+            <h3>Digital Electronics For GATE</h3>
+            <a class="topic-label" href="https://www.youtube.com/playlist?list=PL_6QR94iYxAWfAvDklEbAaCTQnTzsluXc" target="_blank" rel="noreferrer">Open playlist <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+        <div class="classes-footer">
+          <p>Explore the full channel for new classes and videos.</p>
+          <a class="text-link" href="https://www.youtube.com/@MClasses07" target="_blank" rel="noreferrer">Visit M Classes on YouTube <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>© <span id="current-year">2026</span> Sambhudutta Nanda. Made with curiosity.</p>
+      <p>Andhra Pradesh, India</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector("#primary-nav");
+
+    menuButton.addEventListener("click", () => {
+      const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isExpanded));
+      navigation.classList.toggle("is-open", !isExpanded);
+    });
+
+    navigation.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        menuButton.setAttribute("aria-expanded", "false");
+        navigation.classList.remove("is-open");
+      }
+    });
+
+    const playlistThumbnailVideos = {
+      "PLSqkx2qJL7qA": "-V9mHpe0hrA",
+      "PL_6QR94iYxAUtTRdt5kIBKYoFB98wB9r7": "9JSDylJMPcM",
+      "PL_6QR94iYxAUasOlyia5-8rLeXEbaL-FB": "K8gAv9YubtY",
+      "PL_6QR94iYxAXuSsiDm3x47PggcJ_sDv9I": "LxWoOpJ8j68",
+      "PL_6QR94iYxAUuzaTJznQXRX3zoVrR7cUm": "K8gAv9YubtY",
+      "PL_6QR94iYxAUN-qts2JuTK8whHnCDZsdi": "y2KBrfBk5Pc",
+      "PL_6QR94iYxAUWy5M3SNLcl8p9IZj5IhSE": "_PQm6c6NhsE",
+      "PL_6QR94iYxAWmapTRHDFKZ2EhZz0UFkbm": "PN6QDGhij2o",
+      "PL_6QR94iYxAXwoEmZ14Ywbm5IfF3P2gzW": "u6lOu7roM54",
+      "PL_6QR94iYxAUjpo9zP8a5ObTrw4rDNj9i": "4KbQdM3uf10",
+      "PL_6QR94iYxAUTw8uLJ0ogW2VnL0-dkMCh": "yRE_9GtlkDo",
+      "PL_6QR94iYxAV9W_aRqdqaL2zmu14woEoE": "yDrXi6dNXJs",
+      "PL_6QR94iYxAV-imibyRRvlbYnJ59rdO9K": "ugTZT7X35Jc",
+      "PL_6QR94iYxAVPyzvWHLjGznAMQOGy5Pw1": "4CPVOlFrl3U",
+      "PL_6QR94iYxAXTKbdfYuoA-coeRCfk8jBY": "vhU1KGIEUrs",
+      "PL_6QR94iYxAWRr5X9jSncG1xdSWmXloFh": "Z6M4K7302lQ",
+      "PL_6QR94iYxAXMbwbispFu9uKr4UUDwkCr": "_wnJ7CxqWVI",
+      "PL_6QR94iYxAWWMhKKv47naHBhmvACA3k9": "If9vcpP_qzA",
+      "PL_6QR94iYxAURgWpRArWHMMbRGeHViQJV": "fLNhoxCfhDY",
+      "PL_6QR94iYxAUu-nq9aN_3xq90qvtnR_CI": "ml__SVxWKMs",
+      "PL_6QR94iYxAUlqdyMeGwMqta4gcDeYCJ_": "PJBJftdMdVU",
+      "PL_6QR94iYxAV-tJMe9Q1WP99Y_yJ--y9I": "zpgb8id5A28",
+      "PL_6QR94iYxAWN1XlhVhxnlQy9ghXvqf7I": "PsIZIZtTi-I",
+      "PL_6QR94iYxAXMgOhNptZYiYw0WpdbEDjt": "T7oUHBha4nc",
+      "PL_6QR94iYxAVfxH5dy3nCxIlh0TNAiTyv": "9rYnJqg5nUk",
+      "PL_6QR94iYxAXaBjuF7ERyFoLhlcljiN5b": "r4-0xo-8B2k",
+      "PL_6QR94iYxAWabZAkYaCwSpcFV6NnjTN9": "XFS8MNk_IOM",
+      "PL_6QR94iYxAWsH8v8bWX7c_EZwQhkowVT": "wSB5dmmoLZs",
+      "PL_6QR94iYxAWcKRY_yHTVbMF1dwphMpCD": "zBcFIZHbeGE",
+      "PL_6QR94iYxAXt26S4YMIMRgzflWBRE5Gf": "weJaRCZwWtI",
+      "PL_6QR94iYxAWfAvDklEbAaCTQnTzsluXc": "36IJ1G0uexI"
+    };
+
+    const playlistCards = [...document.querySelectorAll("#playlist-grid .class-card")];
+
+    for (const card of playlistCards) {
+      const playlistLink = card.querySelector("a.topic-label");
+      const playlistId = new URL(playlistLink.href).searchParams.get("list");
+      const videoId = playlistThumbnailVideos[playlistId];
+
+      if (!videoId) {
+        throw new Error(`Missing YouTube thumbnail mapping for playlist ${playlistId}`);
+      }
+
+      const thumbnailLink = document.createElement("a");
+      thumbnailLink.className = "playlist-thumbnail-link";
+      thumbnailLink.href = playlistLink.href;
+      thumbnailLink.target = "_blank";
+      thumbnailLink.rel = "noreferrer";
+      thumbnailLink.setAttribute("aria-label", `Open ${card.querySelector("h3").textContent} on YouTube`);
+
+      const thumbnail = document.createElement("img");
+      thumbnail.className = "playlist-thumbnail";
+      thumbnail.src = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+      thumbnail.alt = "";
+      thumbnail.width = 480;
+      thumbnail.height = 270;
+      thumbnail.loading = "lazy";
+      thumbnail.decoding = "async";
+      thumbnailLink.append(thumbnail);
+      card.prepend(thumbnailLink);
+    }
+
+    const playlistSearch = document.querySelector("#playlist-search");
+    const playlistCount = document.querySelector("#playlist-count");
+    playlistSearch.addEventListener("input", () => {
+      const query = playlistSearch.value.trim().toLocaleLowerCase();
+      let visibleCount = 0;
+
+      for (const card of playlistCards) {
+        const matches = card.textContent.toLocaleLowerCase().includes(query);
+        card.hidden = !matches;
+        if (matches) visibleCount++;
+      }
+
+      playlistCount.textContent = query
+        ? `${visibleCount} of ${playlistCards.length} playlists and courses`
+        : `${playlistCards.length} playlists and courses`;
+    });
+
+    document.querySelector("#current-year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
