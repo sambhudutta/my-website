@@ -222,7 +222,7 @@
             Search publications
             <input id="publication-search" type="search" placeholder="Search title, author, year, or publisher">
           </label>
-          <p class="publication-count" id="publication-count" aria-live="polite">44 publications</p>
+          <p class="publication-count" id="publication-count" aria-live="polite">50 records</p>
         </div>
         <div class="category-tabs" id="category-tabs" role="tablist" aria-label="Publication categories">
           <button class="category-tab active" role="tab" aria-selected="true" data-category="all">All</button>
@@ -230,8 +230,8 @@
           <button class="category-tab" role="tab" aria-selected="false" data-category="conferences">Conferences</button>
           <button class="category-tab" role="tab" aria-selected="false" data-category="patents">Patents</button>
         </div>
-        <p class="publication-note">Includes 42 Google Scholar records and two additional entries from the profile Publications page. Sorted newest first by publication year; four Scholar records lack enough source details to verify their category or publisher.</p>
-        <ol class="publication-list" id="publication-list" aria-label="Publications from Google Scholar"></ol>
+        <p class="publication-note">Includes 42 Google Scholar records, two additional conference entries from the profile Publications page, and six registered design patents listed in the CV. Sorted newest first by publication year; four Scholar records lack enough source details to verify their category or publisher. Patent numbers and registration dates are not provided in the CV.</p>
+        <ol class="publication-list" id="publication-list" aria-label="Publications and registered patents"></ol>
         <div class="classes-footer">
           <p>For the latest citations and profile information, visit Google Scholar.</p>
           <a class="text-link" href="https://scholar.google.com/citations?user=sxYlvI0AAAAJ&hl=en" target="_blank" rel="noreferrer">Open Google Scholar <span aria-hidden="true">↗</span></a>
@@ -308,7 +308,13 @@
       ["FLANN-SM based CAD model for Deformed Ω-atom synthesis", "S Nanda, PK Sahu, RK Mishra", "2014", "", "conferences", "APSYM 2014, Cochin University of Science and Technology (CUSTA)", "Not listed on the source page"],
       ["A Low-Profile High Gain Dual Polarized Antenna Using Characteristics Mode Analysis", "M PATRA, S NANDA", "", "M3ejUd6NZC8C", "unverified", "Not listed by Google Scholar", "Not listed by Google Scholar"],
       ["Design and Implementation of Wideband High Gain Dual-Polarized Antenna for Sub-6GHz Applications", "M PATRA, S NANDA", "", "4TOpqqG69KYC", "unverified", "Not listed by Google Scholar", "Not listed by Google Scholar"],
-      ["Design of a Dual Band Rectangular Microstrip Patch Antenna using DGS for Wireless Applications", "D De, S Nanda, AT Anju, PK Sahu", "", "YsMSGLbcyi4C", "unverified", "Not listed by Google Scholar", "Not listed by Google Scholar"]
+      ["Design of a Dual Band Rectangular Microstrip Patch Antenna using DGS for Wireless Applications", "D De, S Nanda, AT Anju, PK Sahu", "", "YsMSGLbcyi4C", "unverified", "Not listed by Google Scholar", "Not listed by Google Scholar"],
+      ["AUTOMATED UMBRELLA KIOSK WITH QR BASED ACCESS", "Sambhudutta Nanda", "", "", "patents", "Registered design patent", "Not applicable"],
+      ["IoT Based Nutrient Microwave", "Sambhudutta Nanda", "", "", "patents", "Registered design patent", "Not applicable"],
+      ["Smart Automated billing System", "Sambhudutta Nanda", "", "", "patents", "Registered design patent", "Not applicable"],
+      ["MULTI FUNCTION SMART POWER BANK WITH SAFETY AND CONNECTIVITY FEATURES", "Sambhudutta Nanda", "", "", "patents", "Registered design patent", "Not applicable"],
+      ["MICROGREENS MONITORING AND GROWTH DETECTION SYSTEM", "Sambhudutta Nanda", "", "", "patents", "Registered design patent", "Not applicable"],
+      ["TRANSMITTER REMOTE FOR WEED DETECTION", "Sambhudutta Nanda", "", "", "patents", "Registered design patent", "Not applicable"]
     ];
 
     const publicationList = document.querySelector("#publication-list");
@@ -337,20 +343,26 @@
 
           const categoryLabel = document.createElement("span");
           categoryLabel.className = "publication-category";
-          categoryLabel.textContent = category.charAt(0).toUpperCase() + category.slice(1);
+          categoryLabel.textContent = category === "unverified"
+            ? "Details to verify"
+            : category.charAt(0).toUpperCase() + category.slice(1);
 
-          const titleLink = document.createElement("a");
-          titleLink.className = "publication-title";
-          titleLink.href = citationId
-            ? `https://scholar.google.com/citations?view_op=view_citation&hl=en&user=sxYlvI0AAAAJ&citation_for_view=sxYlvI0AAAAJ:${citationId}`
-            : "https://sites.google.com/view/snanda/publications?authuser=0";
-          titleLink.target = "_blank";
-          titleLink.rel = "noreferrer";
-          titleLink.textContent = title;
+          const titleElement = document.createElement(category === "patents" ? "span" : "a");
+          titleElement.className = "publication-title";
+          if (category !== "patents") {
+            titleElement.href = citationId
+              ? `https://scholar.google.com/citations?view_op=view_citation&hl=en&user=sxYlvI0AAAAJ&citation_for_view=sxYlvI0AAAAJ:${citationId}`
+              : "https://sites.google.com/view/snanda/publications?authuser=0";
+            titleElement.target = "_blank";
+            titleElement.rel = "noreferrer";
+          }
+          titleElement.textContent = title;
 
           const authorLine = document.createElement("p");
           authorLine.className = "publication-authors";
-          authorLine.textContent = authors;
+          authorLine.textContent = category === "patents"
+            ? `Inventor: ${authors}`
+            : authors;
 
           const yearLabel = document.createElement("span");
           yearLabel.className = "publication-year";
@@ -363,7 +375,7 @@
           if (source !== "Not listed by Google Scholar") {
             const sourceLine = document.createElement("p");
             sourceLine.className = "publication-source";
-            sourceLine.textContent = `Publication: ${source}`;
+            sourceLine.textContent = `${category === "patents" ? "Status" : "Publication"}: ${source}`;
             publicationDetails.append(sourceLine);
           }
 
@@ -372,7 +384,7 @@
           publisherLine.textContent = `Publisher: ${publisher}`;
           publicationDetails.append(publisherLine);
 
-          item.append(categoryLabel, titleLink, authorLine, publicationDetails);
+          item.append(categoryLabel, titleElement, authorLine, publicationDetails);
           publicationList.append(item);
         }
       }
@@ -380,17 +392,24 @@
       if (visibleCount === 0) {
         const emptyItem = document.createElement("li");
         emptyItem.className = "publication-empty";
-        emptyItem.textContent = filterCategory === "patents" && !searchQuery
-          ? "Patent details are coming soon and will be added when provided."
-          : "No publications match this search.";
+        emptyItem.textContent = filterCategory === "patents"
+          ? "No patents match this search."
+          : filterCategory === "all"
+            ? "No records match this search."
+            : "No publications match this search.";
         publicationList.append(emptyItem);
       }
 
       const publicationCount = document.querySelector("#publication-count");
       const totalInCategory = newestFirstPublications.filter(p => filterCategory === "all" || p[4] === filterCategory).length;
+      const countLabel = filterCategory === "all"
+        ? "records"
+        : filterCategory === "patents"
+          ? "patents"
+          : "publications";
       publicationCount.textContent = searchQuery
-        ? `${visibleCount} of ${totalInCategory} publications`
-        : `${totalInCategory} publications`;
+        ? `${visibleCount} of ${totalInCategory} ${countLabel}`
+        : `${totalInCategory} ${countLabel}`;
     }
 
     // Initial render
