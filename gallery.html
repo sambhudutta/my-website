@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="Academic, teaching, and travel moments from Sambhudutta Nanda's gallery.">
+  <title>Gallery &amp; Highlights — Sambhudutta Nanda, Ph.D.</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f5f0;
+      --surface: #fffefa;
+      --ink: #1d302d;
+      --muted: #64736e;
+      --line: #dedfd6;
+      --green: #2e5a4d;
+      --green-dark: #23483d;
+      --orange: #bc6848;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", Arial, sans-serif;
+      --page-width: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.7 var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    button { font: inherit; }
+    :focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+    .wrap { width: min(var(--page-width), calc(100% - 48px)); margin-inline: auto; }
+    .section { padding: 104px 0; }
+    .eyebrow { margin: 0 0 14px; color: var(--green); font-size: .73rem; font-weight: 700; letter-spacing: .16em; line-height: 1.4; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
+    h1 { margin-bottom: 20px; font-size: clamp(3rem, 6vw, 4.7rem); letter-spacing: -.05em; line-height: 1; }
+    h2 { margin-bottom: 0; font-size: clamp(2.4rem, 4vw, 3.5rem); letter-spacing: -.04em; line-height: 1.1; }
+    h3 { margin-bottom: 8px; font-size: 1.45rem; line-height: 1.2; }
+    .site-header { position: sticky; z-index: 10; top: 0; border-bottom: 1px solid rgb(29 48 45 / 8%); background: rgb(246 245 240 / 94%); backdrop-filter: blur(14px); }
+    .nav-row { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+    .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: var(--green); color: white; font: 700 .83rem var(--sans); letter-spacing: .02em; }
+    .brand-name { font: 600 .95rem var(--sans); }
+    .site-nav { display: flex; align-items: center; gap: 32px; }
+    .site-nav a { color: var(--muted); font-size: .9rem; text-decoration: none; transition: color .2s ease; }
+    .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--green-dark); }
+    .site-nav .nav-contact { color: var(--green); font-weight: 700; }
+    .menu-toggle { display: none; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); padding: 7px 12px; cursor: pointer; }
+    .gallery-section { background: var(--surface); }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 42px; }
+    .section-note { max-width: 420px; margin: 0; color: var(--muted); font-size: .93rem; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .gallery-card { overflow: hidden; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); }
+    .gallery-card img { display: block; width: 100%; height: 250px; object-fit: cover; background: #e7eee8; }
+    .gallery-card:first-child img { object-position: center 25%; }
+    .gallery-copy { padding: 19px 21px 22px; }
+    .gallery-copy p { margin-bottom: 0; color: var(--muted); font-size: .85rem; }
+    .site-footer { padding: 21px 0; background: #1c3c33; color: #b8c9bf; font-size: .79rem; }
+    .footer-row { display: flex; justify-content: space-between; gap: 20px; }
+    .site-footer p { margin: 0; }
+
+    @media (max-width: 1000px) {
+      .nav-row { min-height: 68px; }
+      .menu-toggle { display: inline-flex; align-items: center; gap: 8px; }
+      .site-nav { position: absolute; top: calc(100% + 1px); right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 18px 15px; border-bottom: 1px solid var(--line); background: var(--paper); }
+      .site-nav.is-open { display: flex; flex-direction: column; }
+      .site-nav a { padding: 11px 0; }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(var(--page-width), calc(100% - 36px)); }
+      .section { padding: 78px 0; }
+      .section-heading { align-items: start; flex-direction: column; gap: 15px; margin-bottom: 30px; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-card img { height: 230px; }
+      .footer-row { flex-direction: column; gap: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="index.html" aria-label="Go to the home page">
+        <span class="brand-mark" aria-hidden="true">SN</span>
+        <span class="brand-name">Sambhudutta Nanda</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span aria-hidden="true">☰</span><span>Menu</span>
+      </button>
+      <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="profile.html">Profile</a>
+        <a href="research.html">Publications</a>
+        <a href="classes.html">YouTube Classes</a>
+        <a href="travels.html">Travels</a>
+        <a href="gallery.html" aria-current="page">Gallery &amp; Highlights</a>
+        <a class="nav-contact" href="contact.html">Connect with Me <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section gallery-section" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Moments beyond the classroom</p>
+            <h1 id="gallery-title">Gallery &amp; Highlights</h1>
+          </div>
+          <p class="section-note">A selection of academic events, an award, and travel moments from the gallery page.</p>
+        </div>
+        <div class="gallery-grid">
+          <article class="gallery-card">
+            <img src="assets/gallery/vitopia-2025.jpg" alt="Photo collage from VITOPIA 2025 at VIT-AP University" loading="lazy">
+            <div class="gallery-copy">
+              <h3>Moments at VITOPIA 2025</h3>
+              <p>VIT-AP University</p>
+            </div>
+          </article>
+          <article class="gallery-card">
+            <img src="assets/gallery/best-academics-award.jpg" alt="Receiving the Best in Academics award at Berhampur University" loading="lazy">
+            <div class="gallery-copy">
+              <h3>Award for Best in Academics</h3>
+              <p>Berhampur University</p>
+            </div>
+          </article>
+          <article class="gallery-card">
+            <img src="assets/gallery/atms-2017-hyderabad.jpg" alt="Speaking at ATMS 2017 in Hyderabad" loading="lazy">
+            <div class="gallery-copy">
+              <h3>ATMS 2017</h3>
+              <p>Hyderabad</p>
+            </div>
+          </article>
+          <article class="gallery-card">
+            <img src="assets/gallery/kuala-lumpur-malaysia.jpg" alt="Travel moment in Kuala Lumpur, Malaysia" loading="lazy">
+            <div class="gallery-copy">
+              <h3>Kuala Lumpur</h3>
+              <p>Malaysia</p>
+            </div>
+          </article>
+          <article class="gallery-card">
+            <img src="assets/gallery/atms-2016-goa.jpg" alt="Presenting a research poster at ATMS 2016 in Goa" loading="lazy">
+            <div class="gallery-copy">
+              <h3>ATMS 2016</h3>
+              <p>Goa</p>
+            </div>
+          </article>
+          <article class="gallery-card">
+            <img src="assets/gallery/online-defense-viva.jpg" alt="Online defense viva" loading="lazy">
+            <div class="gallery-copy">
+              <h3>Online Defense Viva</h3>
+              <p>Academic milestone</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>© <span id="current-year">2026</span> Sambhudutta Nanda. Made with curiosity.</p>
+      <p>Andhra Pradesh, India</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector("#primary-nav");
+
+    menuButton.addEventListener("click", () => {
+      const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isExpanded));
+      navigation.classList.toggle("is-open", !isExpanded);
+    });
+
+    navigation.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        menuButton.setAttribute("aria-expanded", "false");
+        navigation.classList.remove("is-open");
+      }
+    });
+
+    document.querySelector("#current-year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

@@ -137,6 +137,25 @@
       .section { padding: 78px 0; }
       .card-grid { grid-template-columns: repeat(2, 1fr); }
     }
+    @media (max-width: 900px) {
+      .nav-row { min-height: 68px; }
+      .menu-toggle { display: inline-flex; align-items: center; gap: 8px; }
+      .site-nav {
+        position: absolute;
+        top: calc(100% + 1px);
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 18px 15px;
+        border-bottom: 1px solid var(--line);
+        background: var(--paper);
+      }
+      .site-nav.is-open { display: flex; flex-direction: column; }
+      .site-nav a { padding: 11px 0; }
+    }
+
     @media (max-width: 620px) {
       .wrap { width: min(var(--page-width), calc(100% - 36px)); }
       .nav-row { min-height: 68px; }
@@ -184,7 +203,8 @@
         <a href="research.html">Publications</a>
         <a href="classes.html" aria-current="page">YouTube Classes</a>
         <a href="travels.html">Travels</a>
-        <a class="nav-contact" href="contact.html">Get in touch <span aria-hidden="true">↗</span></a>
+        <a href="gallery.html">Gallery &amp; Highlights</a>
+        <a class="nav-contact" href="contact.html">Connect with Me <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>

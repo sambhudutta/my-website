@@ -120,8 +120,12 @@
     .publication-title { color: var(--ink); font: 400 1.24rem/1.35 var(--serif); text-decoration: none; }
     .publication-title:hover { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
     .publication-authors { margin: 14px 0 0; color: var(--muted); font-size: .84rem; line-height: 1.5; }
-    .publication-year { margin-top: auto; padding-top: 17px; color: var(--orange); font-size: .76rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .publication-details { display: grid; gap: 4px; margin-top: auto; padding-top: 17px; }
+    .publication-year { margin: 0; color: var(--orange); font-size: .76rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .publication-source, .publication-publisher { margin: 0; color: var(--muted); font-size: .78rem; line-height: 1.45; }
+    .publication-empty { grid-column: 1 / -1; margin: 0; padding: 22px; border: 1px dashed var(--line); border-radius: 5px; color: var(--muted); }
     .publication-category { display: inline-block; margin-bottom: 8px; padding: 2px 8px; border-radius: 3px; background: var(--pale-green); color: var(--green-dark); font-size: .7rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+    .publication-note { margin: -7px 0 18px; color: var(--muted); font-size: .82rem; }
     .classes-footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 30px; padding: 21px 24px; border-radius: 5px; background: var(--pale-green); }
     .classes-footer p { margin: 0; color: var(--green-dark); font-size: .92rem; }
     .text-link { color: var(--green-dark); font-size: .9rem; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 4px; }
@@ -133,6 +137,25 @@
     @media (max-width: 800px) {
       .section { padding: 78px 0; }
     }
+    @media (max-width: 900px) {
+      .nav-row { min-height: 68px; }
+      .menu-toggle { display: inline-flex; align-items: center; gap: 8px; }
+      .site-nav {
+        position: absolute;
+        top: calc(100% + 1px);
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 18px 15px;
+        border-bottom: 1px solid var(--line);
+        background: var(--paper);
+      }
+      .site-nav.is-open { display: flex; flex-direction: column; }
+      .site-nav a { padding: 11px 0; }
+    }
+
     @media (max-width: 620px) {
       .wrap { width: min(var(--page-width), calc(100% - 36px)); }
       .nav-row { min-height: 68px; }
@@ -178,7 +201,8 @@
         <a href="research.html" aria-current="page">Publications</a>
         <a href="classes.html">YouTube Classes</a>
         <a href="travels.html">Travels</a>
-        <a class="nav-contact" href="contact.html">Get in touch <span aria-hidden="true">↗</span></a>
+        <a href="gallery.html">Gallery &amp; Highlights</a>
+        <a class="nav-contact" href="contact.html">Connect with Me <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
@@ -196,9 +220,9 @@
         <div class="publication-tools">
           <label class="playlist-search" for="publication-search">
             Search publications
-            <input id="publication-search" type="search" placeholder="Search title, author, or year">
+            <input id="publication-search" type="search" placeholder="Search title, author, year, or publisher">
           </label>
-          <p class="publication-count" id="publication-count" aria-live="polite">40 publications</p>
+          <p class="publication-count" id="publication-count" aria-live="polite">44 publications</p>
         </div>
         <div class="category-tabs" id="category-tabs" role="tablist" aria-label="Publication categories">
           <button class="category-tab active" role="tab" aria-selected="true" data-category="all">All</button>
@@ -206,6 +230,7 @@
           <button class="category-tab" role="tab" aria-selected="false" data-category="conferences">Conferences</button>
           <button class="category-tab" role="tab" aria-selected="false" data-category="patents">Patents</button>
         </div>
+        <p class="publication-note">Includes 42 Google Scholar records and two additional entries from the profile Publications page. Sorted newest first by publication year; four Scholar records lack enough source details to verify their category or publisher.</p>
         <ol class="publication-list" id="publication-list" aria-label="Publications from Google Scholar"></ol>
         <div class="classes-footer">
           <p>For the latest citations and profile information, visit Google Scholar.</p>
@@ -239,64 +264,70 @@
       }
     });
 
-    // Publications data with categories
     const publications = [
-      ["A linear-to-circular polarization conversion metasurface based wideband aperture coupled antenna", "R Swain, A Chatterjee, S Nanda, RK Mishra", "2020", "eQOLeE2rZwMC", "journals"],
-      ["Design of a dual band rectangular Microstrip Patch Antenna with DGS for wireless applications", "A Verma, D De, S Nanda, A Tripathy, PK Sahu", "2016", "qjMakFHDy7sC", "journals"],
-      ["Pac-man-shaped patch-driven broadband circularly polarized metasurface antenna with CMA-based quadruple-mode excitation", "DK Naik, DC Panda, R Swain, A Muduli, S Nanda", "2025", "5nxA0vEk-isC", "journals"],
-      ["Inverse artificial neural network modeling for metamaterial unit cell synthesis", "S Nanda, PK Sahu, RK Mishra", "2019", "W7OEmFMy1HYC", "journals"],
-      ["Metamaterial synthesis using a CAD model based on an evolutionary technique to improve the performance of TCAS antennas", "S Nanda, D De, PK Sahu, RK Mishra", "2019", "Tyk-4Ss8FVUC", "journals"],
-      ["FLANN-SM analysis of a unit cell", "S Nanda, PK Sahu, RK Mishra", "2019", "zYLM7Y9cAGgC", "journals"],
-      ["Developing and examining a compact dual band circularly polarized ultra-wideband antenna covering C-band and X-band applications", "D Kolusu, S Nanda", "2026", "qxL8FJ1GzNcC", "journals"],
-      ["Sustainable energy-driven P2P blockchain system for tracking EV performance and maintenance", "S Odnala, NR Pradhan, SD Nanda", "2025", "_kc_bZDykSQC", "journals"],
-      ["Evolutionary Technique Based CAD Model for Microstrip Antenna Synthesis", "S Nanda, C Das, PK Sahu, RK Mishra", "2017", "UeHWp8X0CEIC", "journals"],
-      ["Efficient Compiler Design for a Geometric Shape Domain-Specific Language: Emphasizing Abstraction and Optimization Techniques", "P Gupta, T ManiKiran, M Purushotham, LJ Suriya, RN Venkata, S Nanda", "2024", "0EnyYjriUFMC", "journals"],
-      ["A compact UWB Monopole Antenna for GPS, LTE and Satellite application with Hybrid Polarization", "S Nanda, P Upadhyay", "2023", "Se3iqnhoufwC", "journals"],
-      ["A Low RCS Meta-reflector", "R Swain, RK Mishra, RK Mishra, S Nanda, RK Parida", "2019", "ufrVoPGSRksC", "journals"],
-      ["IANN Method for Synthesis of Metamaterials", "S Nanda, A Tripathy, PK Sahu, RK Mishra", "2016", "Y0pCki6q_DkC", "journals"],
-      ["Compact Slot-Loaded UWB Microstrip Antenna with Finite Ground Plane", "B Anitha, M Manikanta, B Roy, S Nanda", "2025", "4DMP91E08xMC", "journals"],
-      ["Dual-band monopole antenna design for low profile iot and medical applications", "PY Sekhar, TVS Karthik, K Agrawal, MSD Patra, S Nanda", "2025", "YOwf2qJgpHMC", "journals"],
-      ["Antenna design with high gain and efficiency for millimeter wave applications", "HR Dasari, S Nanda", "2025", "ULOm3_A8WrAC", "journals"],
-      ["A CPW Fed Dual Band High Frequency Antenna for IoT Applications", "D Kolusu, MSD Patra, S Nanda", "2025", "KlAtU1dfN6UC", "journals"],
-      ["Evolutionary Techniques for EM Device synthesis", "S Nanda, R Swain, RK Mishra, PK Sahu, RK Mishra", "2019", "_FxGoFyzp5QC", "journals"],
-      ["Triple-Band Monopole Clothing-Compatible Wearable Antenna for Sub-6 GHz Applications", "S Pothuraju, S Nanda", "2026", "mB3voiENLucC", "journals"],
-      ["Characteristics mode inspired ultra-wideband low-profile antenna with hybrid mode excitation for S, C, X and Ku-band applications", "MSD Patra, S Nanda", "2026", "hFOr9nPyWt4C", "journals"],
-      ["Design of a slotted bowtie dual-polarized antenna for Sub-6 GHz multi-service wireless applications", "S Matta, S Nanda", "2026", "-f6ydRqryjwC", "journals"],
-      ["Design and Analysis of a Dual-Polarized Wideband Inverted Dipole Bowtie Base Station Antenna for 5G Applications.", "S Matta, S Nanda", "2026", "7PzlFSSx8tAC", "journals"],
-      ["Design and Implementation of High Gain Dual-Polarized Antenna For Sub-6GHz Applications", "MSD Patra, S Nanda", "2026", "ZeXyd9-uunAC", "journals"],
-      ["Compact Slot-Loaded UWB Microstrip Antenna with Finite Ground Plane", "SN B Anitha, Mannam Manikanta, Bappadittya Roy", "2026", "QIV2ME_5wuYC", "journals"],
-      ["Dual-Band Monopole Clothing-Compatible Wearable Antenna for Sub-6GHz Application", "MM Suresh Pothuraju, Shambhudutta Nanda, Bappadittya Roy", "2026", "9ZlFYXVOiuMC", "journals"],
-      ["A Compact Four-Port MIMO Antenna with Parasitic Decoupling Structures for Enhanced Isolation in ISM and Wi-Fi Applications", "SN Ajay Kumar Maddirala, J Prasanth Kumar, Bappadittya Roy", "2026", "mVmsd5A6BfQC", "journals"],
-      ["Characteristics Mode Analysis Based Antenna Design With Partial Ground For UWB Applications", "S Upadhyay, MSD Patra, S Nanda, B Roy", "2025", "hC7cP41nSMkC", "journals"],
-      ["A Compact MIMO Antenna with Enhanced Diversity for ISM and Wi-Fi Applications", "AK Maddirala, JP Kumar, B Roy, E Martinez-de-Rioja, S Nanda", "2025", "qUcmZB5y_30C", "journals"],
-      ["Dual-Band Monopole Clothing-Compatible Wearable Antenna for Sub-6GHz Application", "S Pothuraju, S Nanda, B Roy, M Mahesh", "2025", "Wp0gIr-vW9MC", "journals"],
-      ["A Compact Four-Port MIMO Antenna with Parasitic Decoupling Structures for Enhanced Isolation in ISM and Wi-Fi Applications", "AK Maddirala, JP Kumar, B Roy, S Nanda", "2025", "aqlVkmm33-oC", "journals"],
-      ["Design of Dual Band Antenna Using CMA for IEEE 802.11 a and Wi-Fi Applications", "MSD Patra, S Nanda", "2025", "L8Ckcad2t8MC", "journals"],
-      ["Reducing Cognitive Load in Remote Navigation through Adaptive Heading Mapping", "VG Raviteja Attaluri, Mahesh Miriyala, Sambhudutta Nanda", "2025", "dhFuZR0502QC", "conferences"],
-      ["Dual-Polarized High Directivity and Wideband Cruciform Patch Antenna for Base Station Applications", "MSD Patra, S Nanda", "2025", "Zph67rFs4hoC", "journals"],
-      ["Dual-Polarized Broadband Inverted Dipole Antenna Design for Base Station Applications", "S Matta, S Nanda, R Swain, DK Mohapatra", "2024", "8k81kl-MbHgC", "journals"],
-      ["A Sub Tera-Hz Antenna for 5G Applications", "S Nanda, B Roy", "2024", "kNdYIx-mwKoC", "journals"],
-      ["A Meta Surface Material Based Patch Antenna for Future Wireless Sensor Space Craft 5G Systems", "VR Rentapalli, B Roy, S Nanda", "2024", "3fE2CSJIrl8C", "journals"],
-      ["Surrogate-based model for metamaterial synthesis", "S Nanda, PK Sahu, RK Mishra", "2021", "roLk4NBRz8UC", "journals"],
-      ["Analysis and Synthesis of Magnetically Negative (MNG) Material using Softcomputing Techniques", "S Nanda", "2020", "UebtZRa9Y70C", "journals"],
-      ["DE-CAD Model for Microstrip Antenna Synthesis", "S Nanda, RK Mishra, PK Sahu", "2017", "2osOgNQ5qMEC", "journals"],
-      ["A Low-Profile High Gain Dual Polarized Antenna Using Characteristics Mode Analysis", "M PATRA, S NANDA", "", "M3ejUd6NZC8C", "journals"]
+      ["A linear-to-circular polarization conversion metasurface based wideband aperture coupled antenna", "R Swain, A Chatterjee, S Nanda, RK Mishra", "2020", "eQOLeE2rZwMC", "journals", "Journal of Electrical Engineering & Technology", "Springer Nature"],
+      ["Design of a dual band rectangular Microstrip Patch Antenna with DGS for wireless applications", "A Verma, D De, S Nanda, A Tripathy, PK Sahu", "2016", "qjMakFHDy7sC", "conferences", "2016 3rd International Conference on Signal Processing and Integrated Networks (SPIN)", "Not listed by Google Scholar"],
+      ["Pac-man-shaped patch-driven broadband circularly polarized metasurface antenna with CMA-based quadruple-mode excitation", "DK Naik, DC Panda, R Swain, A Muduli, S Nanda", "2025", "5nxA0vEk-isC", "journals", "IEEE Access", "IEEE"],
+      ["Inverse artificial neural network modeling for metamaterial unit cell synthesis", "S Nanda, PK Sahu, RK Mishra", "2019", "W7OEmFMy1HYC", "journals", "Journal of Computational Electronics", "Springer Nature"],
+      ["Metamaterial synthesis using a CAD model based on an evolutionary technique to improve the performance of TCAS antennas", "S Nanda, D De, PK Sahu, RK Mishra", "2019", "Tyk-4Ss8FVUC", "journals", "Journal of Computational Electronics", "Springer Nature"],
+      ["FLANN-SM analysis of a unit cell", "S Nanda, PK Sahu, RK Mishra", "2019", "zYLM7Y9cAGgC", "journals", "Journal of Computational Electronics", "Springer Nature"],
+      ["Sustainable energy-driven P2P blockchain system for tracking EV performance and maintenance", "S Odnala, NR Pradhan, SD Nanda", "2025", "_kc_bZDykSQC", "conferences", "International Conference on Sustainable Energy Technologies", "Not listed by Google Scholar"],
+      ["Evolutionary Technique Based CAD Model for Microstrip Antenna Synthesis", "S Nanda, C Das, PK Sahu, RK Mishra", "2017", "UeHWp8X0CEIC", "conferences", "IEEE TENCON 2017", "IEEE"],
+      ["Efficient Compiler Design for a Geometric Shape Domain-Specific Language: Emphasizing Abstraction and Optimization Techniques", "P Gupta, T ManiKiran, M Purushotham, LJ Suriya, RN Venkata, S Nanda", "2024", "0EnyYjriUFMC", "journals", "EAI Endorsed Transactions on Scalable Information Systems", "EAI"],
+      ["A compact UWB Monopole Antenna for GPS, LTE and Satellite application with Hybrid Polarization", "S Nanda, P Upadhyay", "2023", "Se3iqnhoufwC", "conferences", "3rd International Conference on Artificial Intelligence and Signal Processing", "Not listed by Google Scholar"],
+      ["A Low RCS Meta-reflector", "R Swain, RK Mishra, RK Mishra, S Nanda, RK Parida", "2019", "ufrVoPGSRksC", "conferences", "2019 IEEE Indian Conference on Antennas and Propagation (InCAP)", "IEEE"],
+      ["IANN Method for Synthesis of Metamaterials", "S Nanda, A Tripathy, PK Sahu, RK Mishra", "2016", "Y0pCki6q_DkC", "conferences", "9th International Conference of the Antenna Test and Measurement Society (ATMS)", "Not listed by Google Scholar"],
+      ["Compact Slot-Loaded UWB Microstrip Antenna with Finite Ground Plane", "B Anitha, M Manikanta, B Roy, S Nanda", "2025", "4DMP91E08xMC", "conferences", "5th IEEE International Conference on Applied Electromagnetics, Signal and Communication Technology", "IEEE"],
+      ["Dual-band monopole antenna design for low profile iot and medical applications", "PY Sekhar, TVS Karthik, K Agrawal, MSD Patra, S Nanda", "2025", "YOwf2qJgpHMC", "conferences", "International Conference on Sustainable Energy Technologies", "Not listed by Google Scholar"],
+      ["Antenna design with high gain and efficiency for millimeter wave applications", "HR Dasari, S Nanda", "2025", "ULOm3_A8WrAC", "conferences", "International Conference on Sustainable Energy Technologies", "Not listed by Google Scholar"],
+      ["A CPW Fed Dual Band High Frequency Antenna for IoT Applications", "D Kolusu, MSD Patra, S Nanda", "2025", "KlAtU1dfN6UC", "conferences", "International Conference on Sustainable Energy Technologies", "Not listed by Google Scholar"],
+      ["Evolutionary Techniques for EM Device synthesis", "S Nanda, R Swain, RK Mishra, PK Sahu, RK Mishra", "2019", "_FxGoFyzp5QC", "conferences", "2019 IEEE Indian Conference on Antennas and Propagation (InCAP)", "IEEE"],
+      ["Evolutionary Techniques for Microstrip Antenna Synthesis", "S Nanda, R Swain, R Mishra, PK Sahu, RK Mishra", "2019", "", "conferences", "2019 IEEE Indian Conference on Antennas and Propagation (InCAP)", "IEEE"],
+      ["Triple-Band Monopole Clothing-Compatible Wearable Antenna for Sub-6 GHz Applications", "S Pothuraju, S Nanda", "2026", "mB3voiENLucC", "journals", "Wireless Personal Communications", "Springer Nature"],
+      ["Characteristics mode inspired ultra-wideband low-profile antenna with hybrid mode excitation for S, C, X and Ku-band applications", "MSD Patra, S Nanda", "2026", "hFOr9nPyWt4C", "journals", "AEU - International Journal of Electronics and Communications", "Elsevier"],
+      ["Design of a slotted bowtie dual-polarized antenna for Sub-6 GHz multi-service wireless applications", "S Matta, S Nanda", "2026", "-f6ydRqryjwC", "journals", "Scientific Reports", "Springer Nature"],
+      ["Design and Analysis of a Dual-Polarized Wideband Inverted Dipole Bowtie Base Station Antenna for 5G Applications.", "S Matta, S Nanda", "2026", "7PzlFSSx8tAC", "journals", "Progress in Electromagnetics Research C", "EMW Publishing"],
+      ["Design and Implementation of High Gain Dual-Polarized Antenna For Sub-6GHz Applications", "MSD Patra, S Nanda", "2026", "ZeXyd9-uunAC", "journals", "Results in Engineering", "Elsevier"],
+      ["Developing and examining a compact dual band circularly polarized ultra-wideband antenna covering C-band and X-band applications", "D Kolusu, S Nanda", "2026", "qxL8FJ1GzNcC", "journals", "Scientific Reports", "Springer Nature"],
+      ["Compact Slot-Loaded UWB Microstrip Antenna with Finite Ground Plane", "SN B Anitha, Mannam Manikanta, Bappadittya Roy", "2026", "QIV2ME_5wuYC", "conferences", "5th IEEE International Conference on Applied Electromagnetics, Signal and Communication Technology", "IEEE"],
+      ["Dual-Band Monopole Clothing-Compatible Wearable Antenna for Sub-6GHz Application", "MM Suresh Pothuraju, Shambhudutta Nanda, Bappadittya Roy", "2026", "9ZlFYXVOiuMC", "conferences", "5th IEEE International Conference on Applied Electromagnetics, Signal and Communication Technology", "IEEE"],
+      ["A Compact Four-Port MIMO Antenna with Parasitic Decoupling Structures for Enhanced Isolation in ISM and Wi-Fi Applications", "SN Ajay Kumar Maddirala, J Prasanth Kumar, Bappadittya Roy", "2026", "mVmsd5A6BfQC", "conferences", "5th IEEE International Conference on Applied Electromagnetics, Signal and Communication Technology", "IEEE"],
+      ["Characteristics Mode Analysis Based Antenna Design With Partial Ground For UWB Applications", "S Upadhyay, MSD Patra, S Nanda, B Roy", "2025", "hC7cP41nSMkC", "conferences", "IEEE International Conference on Electrical, Electronics, Communication and Optimization Techniques", "IEEE"],
+      ["A Compact MIMO Antenna with Enhanced Diversity for ISM and Wi-Fi Applications", "AK Maddirala, JP Kumar, B Roy, E Martinez-de-Rioja, S Nanda", "2025", "qUcmZB5y_30C", "conferences", "IEEE International Conference on Electrical, Electronics, Communication and Optimization Techniques", "IEEE"],
+      ["Dual-Band Monopole Clothing-Compatible Wearable Antenna for Sub-6GHz Application", "S Pothuraju, S Nanda, B Roy, M Mahesh", "2025", "Wp0gIr-vW9MC", "conferences", "5th IEEE International Conference on Applied Electromagnetics, Signal and Communication Technology", "IEEE"],
+      ["A Compact Four-Port MIMO Antenna with Parasitic Decoupling Structures for Enhanced Isolation in ISM and Wi-Fi Applications", "AK Maddirala, JP Kumar, B Roy, S Nanda", "2025", "aqlVkmm33-oC", "conferences", "5th IEEE International Conference on Applied Electromagnetics, Signal and Communication Technology", "IEEE"],
+      ["Design of Dual Band Antenna Using CMA for IEEE 802.11 a and Wi-Fi Applications", "MSD Patra, S Nanda", "2025", "L8Ckcad2t8MC", "conferences", "IEEE Region 10 Conference (TENCON 2025)", "IEEE"],
+      ["Reducing Cognitive Load in Remote Navigation through Adaptive Heading Mapping", "VG Raviteja Attaluri, Mahesh Miriyala, Sambhudutta Nanda", "2025", "dhFuZR0502QC", "conferences", "International Conference on Sensors and Related Networks (SENNET)", "Not listed by Google Scholar"],
+      ["Dual-Polarized High Directivity and Wideband Cruciform Patch Antenna for Base Station Applications", "MSD Patra, S Nanda", "2025", "Zph67rFs4hoC", "conferences", "International Conference on Sustainable Energy Technologies", "Not listed by Google Scholar"],
+      ["Dual-Polarized Broadband Inverted Dipole Antenna Design for Base Station Applications", "S Matta, S Nanda, R Swain, DK Mohapatra", "2024", "8k81kl-MbHgC", "conferences", "IEEE Microwaves, Antennas, and Propagation Conference (MAPCON)", "IEEE"],
+      ["A Sub Tera-Hz Antenna for 5G Applications", "S Nanda, B Roy", "2024", "kNdYIx-mwKoC", "conferences", "IEEE Region 10 Conference (TENCON 2024)", "IEEE"],
+      ["A Meta Surface Material Based Patch Antenna for Future Wireless Sensor Space Craft 5G Systems", "VR Rentapalli, B Roy, S Nanda", "2024", "3fE2CSJIrl8C", "conferences", "IEEE Region 10 Conference (TENCON 2024)", "IEEE"],
+      ["Surrogate-based model for metamaterial synthesis", "S Nanda, PK Sahu, RK Mishra", "2021", "roLk4NBRz8UC", "journals", "International Journal of Computer Aided Engineering and Technology", "Inderscience Publishers"],
+      ["Analysis and Synthesis of Magnetically Negative (MNG) Material using Softcomputing Techniques", "S Nanda", "", "UebtZRa9Y70C", "unverified", "Not listed by Google Scholar", "Not listed by Google Scholar"],
+      ["DE-CAD Model for Microstrip Antenna Synthesis", "S Nanda, RK Mishra, PK Sahu", "2017", "2osOgNQ5qMEC", "conferences", "The 10th Annual International Conference of the Antenna Test and Measurement Society (ATMS)", "Not listed by Google Scholar"],
+      ["FLANN-SM based CAD model for Deformed Ω-atom synthesis", "S Nanda, PK Sahu, RK Mishra", "2014", "", "conferences", "APSYM 2014, Cochin University of Science and Technology (CUSTA)", "Not listed on the source page"],
+      ["A Low-Profile High Gain Dual Polarized Antenna Using Characteristics Mode Analysis", "M PATRA, S NANDA", "", "M3ejUd6NZC8C", "unverified", "Not listed by Google Scholar", "Not listed by Google Scholar"],
+      ["Design and Implementation of Wideband High Gain Dual-Polarized Antenna for Sub-6GHz Applications", "M PATRA, S NANDA", "", "4TOpqqG69KYC", "unverified", "Not listed by Google Scholar", "Not listed by Google Scholar"],
+      ["Design of a Dual Band Rectangular Microstrip Patch Antenna using DGS for Wireless Applications", "D De, S Nanda, AT Anju, PK Sahu", "", "YsMSGLbcyi4C", "unverified", "Not listed by Google Scholar", "Not listed by Google Scholar"]
     ];
 
     const publicationList = document.querySelector("#publication-list");
-    let publicationItems = [];
+    const newestFirstPublications = [...publications].sort((first, second) =>
+      Number(second[2] || 0) - Number(first[2] || 0)
+    );
 
     function renderPublications(filterCategory = "all", searchQuery = "") {
       publicationList.innerHTML = "";
-      publicationItems = [];
       let visibleCount = 0;
 
-      for (const [title, authors, year, citationId, category] of publications) {
+      for (const [title, authors, year, citationId, category, source, publisher] of newestFirstPublications) {
         const matchesCategory = filterCategory === "all" || category === filterCategory;
         const matchesSearch = searchQuery === "" || 
           title.toLocaleLowerCase().includes(searchQuery) ||
           authors.toLocaleLowerCase().includes(searchQuery) ||
-          year.toLocaleLowerCase().includes(searchQuery);
+          year.toLocaleLowerCase().includes(searchQuery) ||
+          source.toLocaleLowerCase().includes(searchQuery) ||
+          publisher.toLocaleLowerCase().includes(searchQuery);
 
         if (matchesCategory && matchesSearch) {
           visibleCount++;
@@ -310,7 +341,9 @@
 
           const titleLink = document.createElement("a");
           titleLink.className = "publication-title";
-          titleLink.href = `https://scholar.google.com/citations?view_op=view_citation&hl=en&user=sxYlvI0AAAAJ&citation_for_view=sxYlvI0AAAAJ:${citationId}`;
+          titleLink.href = citationId
+            ? `https://scholar.google.com/citations?view_op=view_citation&hl=en&user=sxYlvI0AAAAJ&citation_for_view=sxYlvI0AAAAJ:${citationId}`
+            : "https://sites.google.com/view/snanda/publications?authuser=0";
           titleLink.target = "_blank";
           titleLink.rel = "noreferrer";
           titleLink.textContent = title;
@@ -323,14 +356,38 @@
           yearLabel.className = "publication-year";
           yearLabel.textContent = year || "Year not listed";
 
-          item.append(categoryLabel, titleLink, authorLine, yearLabel);
+          const publicationDetails = document.createElement("div");
+          publicationDetails.className = "publication-details";
+          publicationDetails.append(yearLabel);
+
+          if (source !== "Not listed by Google Scholar") {
+            const sourceLine = document.createElement("p");
+            sourceLine.className = "publication-source";
+            sourceLine.textContent = `Publication: ${source}`;
+            publicationDetails.append(sourceLine);
+          }
+
+          const publisherLine = document.createElement("p");
+          publisherLine.className = "publication-publisher";
+          publisherLine.textContent = `Publisher: ${publisher}`;
+          publicationDetails.append(publisherLine);
+
+          item.append(categoryLabel, titleLink, authorLine, publicationDetails);
           publicationList.append(item);
-          publicationItems.push(item);
         }
       }
 
+      if (visibleCount === 0) {
+        const emptyItem = document.createElement("li");
+        emptyItem.className = "publication-empty";
+        emptyItem.textContent = filterCategory === "patents" && !searchQuery
+          ? "Patent details are coming soon and will be added when provided."
+          : "No publications match this search.";
+        publicationList.append(emptyItem);
+      }
+
       const publicationCount = document.querySelector("#publication-count");
-      const totalInCategory = publications.filter(p => filterCategory === "all" || p[4] === filterCategory).length;
+      const totalInCategory = newestFirstPublications.filter(p => filterCategory === "all" || p[4] === filterCategory).length;
       publicationCount.textContent = searchQuery
         ? `${visibleCount} of ${totalInCategory} publications`
         : `${totalInCategory} publications`;
