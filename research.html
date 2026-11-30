@@ -141,7 +141,7 @@
         flex: 0 0 100%;
         order: 2;
         display: grid;
-        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-template-columns: repeat(7, minmax(0, 1fr));
         gap: 4px;
         padding: 10px 0 12px;
         background: transparent;
@@ -155,7 +155,7 @@
     @media (max-width: 620px) {
       .wrap { width: min(var(--page-width), calc(100% - 36px)); }
       .nav-row { min-height: 68px; }
-      .site-nav { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; padding: 6px 0 8px; }
+      .site-nav { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; padding: 6px 0 8px; }
       .site-nav a { min-height: 48px; gap: 3px; padding: 4px 1px; font-size: .68rem; }
       .site-nav .nav-label { white-space: nowrap; }
       .nav-icon { width: 18px; height: 18px; }
@@ -181,6 +181,7 @@
         <span class="brand-name">Sambhudutta Nanda</span>
       </a>
       <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="index.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-6h6v6"/></svg><span class="nav-label">Home</span></a>
         <a href="profile.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c.7-3.5 3.1-5.3 7-5.3s6.3 1.8 7 5.3"/></svg><span class="nav-label">Profile</span></a>
         <a href="research.html" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5c2.6-.9 5.3-.5 8 1.2v12c-2.7-1.7-5.4-2.1-8-1.2zM20 5.5c-2.6-.9-5.3-.5-8 1.2M12 6.7v12"/></svg><span class="nav-label">Research</span></a>
         <a href="classes.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="13" rx="2"/><path d="m10 8 5 3-5 3zM9 21h6"/></svg><span class="nav-label">Classes</span></a>
