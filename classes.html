@@ -90,29 +90,33 @@
     .section-note { max-width: 360px; margin: 0; color: var(--muted); font-size: .93rem; }
     .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .class-card {
-      min-height: 315px;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       overflow: hidden;
       border: 1px solid var(--line);
       border-radius: 5px;
       background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
       transition: transform .2s ease, box-shadow .2s ease;
     }
-    .playlist-thumbnail-link { display: block; overflow: hidden; aspect-ratio: 16 / 9; background: var(--pale-green); }
-    .playlist-thumbnail { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .inline-playlist { width: calc(100% - 40px); margin: 0 20px 16px; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 4px; background: var(--pale-green); }
+    .class-card { cursor: pointer; }
+    .playlist-thumbnail { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--pale-green); }
+    .playlist-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); align-items: start; gap: 20px; margin-bottom: 24px; }
+    .playlist-layout[hidden] { display: none; }
+    .playlist-layout-card, .playlist-layout-player { min-width: 0; }
+    .playlist-layout-player h3 { margin: 0 0 12px; }
+    .inline-playlist { width: 100%; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 4px; background: var(--pale-green); }
     .inline-playlist iframe { display: block; width: 100%; height: 100%; border: 0; }
     .class-card[hidden] { display: none; }
     .class-card:hover { transform: translateY(-4px); box-shadow: 0 16px 38px rgb(29 48 45 / 7%); }
     .card-topline { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin: 0 20px 10px; padding-top: 16px; }
     .card-index { color: var(--orange); font: 400 1.3rem var(--serif); }
     .card-kind { color: var(--muted); font-size: .74rem; letter-spacing: .07em; text-transform: uppercase; }
-    .class-card h3 { margin: 0 20px 16px; }
+    .class-card h3 { margin: 0 20px 10px; }
     .class-card p { margin: 0 20px 16px; color: var(--muted); font-size: .91rem; }
-    .topic-label { margin-top: auto; padding-top: 15px; border-top: 1px solid var(--line); color: var(--green); font-size: .82rem; font-weight: 650; }
-    .class-card a.topic-label { margin: auto 20px 0; padding: 13px 0 18px; text-decoration: none; }
-    .class-card a.topic-label:hover { color: var(--orange); }
+    .topic-label { margin: 0 20px; padding: 10px 0 16px; border-top: 1px solid var(--line); color: var(--green); font-size: .82rem; font-weight: 650; }
     .playlist-tools { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin: 0 0 22px; }
     .playlist-search { display: grid; gap: 5px; width: min(100%, 340px); color: var(--muted); font-size: .78rem; font-weight: 650; }
     .playlist-search input { min-height: 43px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); font: inherit; font-size: .9rem; }
@@ -128,6 +132,7 @@
     @media (max-width: 800px) {
       .section { padding: 24px 0 48px; }
       .card-grid { grid-template-columns: repeat(2, 1fr); }
+      .playlist-layout { grid-template-columns: 1fr; }
     }
     @media (max-width: 900px) {
       .nav-row { min-height: 68px; flex-wrap: wrap; gap: 0 20px; padding-top: 10px; }
@@ -159,7 +164,6 @@
       .playlist-search { width: 100%; }
       .playlist-count { margin-bottom: 0; }
       .card-grid { grid-template-columns: 1fr; }
-      .class-card { min-height: 315px; }
       .classes-footer { align-items: flex-start; flex-direction: column; }
       .footer-row { flex-direction: column; gap: 5px; }
     }
@@ -202,6 +206,13 @@
             <input id="playlist-search" type="search" placeholder="Try 'antenna', 'Python', or 'IoT'">
           </label>
           <p class="playlist-count" id="playlist-count" aria-live="polite">31 playlists and courses</p>
+        </div>
+        <div class="playlist-layout" id="playlist-layout" hidden>
+          <div class="playlist-layout-card" id="playlist-layout-card"></div>
+          <div class="playlist-layout-player">
+            <h3>Playlist videos</h3>
+            <div id="playlist-layout-player"></div>
+          </div>
         </div>
         <div class="card-grid" id="playlist-grid">
           <article class="class-card">
@@ -411,25 +422,21 @@
       "PL_6QR94iYxAWfAvDklEbAaCTQnTzsluXc": "36IJ1G0uexI"
     };
 
-    const playlistCards = [...document.querySelectorAll("#playlist-grid .class-card")];
+    const playlistGrid = document.querySelector("#playlist-grid");
+    const playlistLayout = document.querySelector("#playlist-layout");
+    const playlistLayoutCard = document.querySelector("#playlist-layout-card");
+    const playlistLayoutPlayer = document.querySelector("#playlist-layout-player");
+    const sourcePlaylistCards = [...playlistGrid.querySelectorAll(".class-card")];
 
-    for (const card of playlistCards) {
+    for (const card of sourcePlaylistCards) {
       const playlistLink = card.querySelector("a.topic-label");
       const playlistId = new URL(playlistLink.href).searchParams.get("list");
+      const playlistUrl = playlistLink.href;
       const videoId = playlistThumbnailVideos[playlistId];
 
       if (!videoId) {
         throw new Error(`Missing YouTube thumbnail mapping for playlist ${playlistId}`);
       }
-
-      const thumbnailLink = document.createElement("a");
-      thumbnailLink.className = "playlist-thumbnail-link";
-      thumbnailLink.href = playlistLink.href;
-      thumbnailLink.target = "_blank";
-      thumbnailLink.rel = "noreferrer";
-      thumbnailLink.setAttribute("aria-label", `Play ${card.querySelector("h3").textContent} playlist inline`);
-      thumbnailLink.setAttribute("aria-expanded", "false");
-      playlistLink.setAttribute("aria-expanded", "false");
 
       const thumbnail = document.createElement("img");
       thumbnail.className = "playlist-thumbnail";
@@ -439,33 +446,49 @@
       thumbnail.height = 270;
       thumbnail.loading = "lazy";
       thumbnail.decoding = "async";
-      thumbnailLink.append(thumbnail);
-      card.prepend(thumbnailLink);
+      card.prepend(thumbnail);
+
+      const topicLabel = document.createElement("span");
+      topicLabel.className = "topic-label";
+      while (playlistLink.firstChild) {
+        topicLabel.append(playlistLink.firstChild);
+      }
+      playlistLink.replaceWith(topicLabel);
+
+      const cardLink = document.createElement("a");
+      cardLink.className = "class-card";
+      cardLink.href = playlistUrl;
+      cardLink.dataset.playlistId = playlistId;
+      cardLink.setAttribute("aria-expanded", "false");
+      cardLink.append(...card.childNodes);
+      card.replaceWith(cardLink);
     }
 
-    const playlistGrid = document.querySelector("#playlist-grid");
+    const playlistCards = [...playlistGrid.querySelectorAll(".class-card")];
     let activePlaylistCard = null;
     let activePlaylistPlayer = null;
+    let activePlaylistNextCard = null;
 
     function closeActivePlaylist() {
       if (!activePlaylistCard) return;
       activePlaylistPlayer.remove();
-      activePlaylistCard.querySelectorAll(".playlist-thumbnail-link, .topic-label").forEach(link => {
-        link.setAttribute("aria-expanded", "false");
-        link.removeAttribute("aria-controls");
-      });
+      playlistGrid.insertBefore(activePlaylistCard, activePlaylistNextCard);
+      activePlaylistCard.setAttribute("aria-expanded", "false");
+      activePlaylistCard.removeAttribute("aria-controls");
+      playlistLayoutCard.replaceChildren();
+      playlistLayoutPlayer.replaceChildren();
+      playlistLayout.hidden = true;
       activePlaylistCard = null;
       activePlaylistPlayer = null;
+      activePlaylistNextCard = null;
     }
 
-    playlistGrid.addEventListener("click", event => {
-      const trigger = event.target.closest(".playlist-thumbnail-link, .topic-label");
-      if (!trigger) return;
+    document.querySelector("#classes").addEventListener("click", event => {
+      const card = event.target.closest("#playlist-grid .class-card, #playlist-layout .class-card");
+      if (!card) return;
       event.preventDefault();
 
-      const card = trigger.closest(".class-card");
-      const playlistLink = card.querySelector("a.topic-label");
-      const playlistId = new URL(playlistLink.href).searchParams.get("list");
+      const playlistId = card.dataset.playlistId;
       if (!playlistId) {
         throw new Error("The selected class card does not have a YouTube playlist ID");
       }
@@ -476,6 +499,7 @@
       }
       closeActivePlaylist();
 
+      activePlaylistNextCard = card.nextElementSibling;
       const playerFrame = document.createElement("div");
       playerFrame.className = "inline-playlist";
       playerFrame.id = `playlist-player-${playlistId}`;
@@ -483,15 +507,18 @@
       iframe.src = `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(playlistId)}`;
       iframe.title = `Playlist: ${card.querySelector("h3").textContent.trim()}`;
       iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
       iframe.allowFullscreen = true;
       playerFrame.append(iframe);
-      card.insertBefore(playerFrame, playlistLink);
-      card.querySelectorAll(".playlist-thumbnail-link, .topic-label").forEach(link => {
-        link.setAttribute("aria-expanded", "true");
-        link.setAttribute("aria-controls", playerFrame.id);
-      });
+
+      playlistLayoutCard.append(card);
+      playlistLayoutPlayer.append(playerFrame);
+      playlistLayout.hidden = false;
+      card.setAttribute("aria-expanded", "true");
+      card.setAttribute("aria-controls", playerFrame.id);
       activePlaylistCard = card;
       activePlaylistPlayer = playerFrame;
+      playlistLayout.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
     const playlistSearch = document.querySelector("#playlist-search");
