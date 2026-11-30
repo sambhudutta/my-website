@@ -521,39 +521,28 @@
       <div class="wrap">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">A few moments</p>
-            <h2 id="home-gallery-title">From the gallery</h2>
+            <p class="eyebrow">Latest from the albums</p>
+            <h2 id="home-gallery-title">Featured photos</h2>
           </div>
-          <a class="text-link" href="gallery.html">See all gallery highlights ↗</a>
+          <a class="text-link" href="gallery.html">See all albums ↗</a>
         </div>
         <div class="gallery-rail" role="region" aria-label="Scrollable gallery highlights" tabindex="0">
-          <div class="gallery-track">
+          <div class="gallery-track" id="home-gallery-track">
+            <a class="gallery-tile" href="gallery.html">
+              <img src="assets/gallery/BITS Pilani Rajasthan 2021/bits-pilani-campus.png" alt="Sambhudutta Nanda beside the BITS Pilani emblem on campus" loading="lazy">
+              <span>Conference visits at BITS Pilani</span>
+            </a>
+            <a class="gallery-tile" href="gallery.html">
+              <img src="assets/gallery/Delhi November 2026/image.png" alt="Sambhudutta Nanda beneath the illuminated government buildings in New Delhi at night" loading="lazy">
+              <span>Delhi after dark</span>
+            </a>
             <a class="gallery-tile" href="gallery.html">
               <img src="assets/gallery/VITOPIA 2025/vitopia-2025.jpg" alt="Photo collage from VITOPIA 2025 at VIT-AP University" loading="lazy">
               <span>Moments at VITOPIA 2025</span>
             </a>
-            <a class="gallery-tile" href="gallery.html">
-              <img src="assets/gallery/Berhampur Award/best-academics-award.jpg" alt="Best in Academics award ceremony at Berhampur University" loading="lazy">
-              <span>Best in Academics · Berhampur University</span>
-            </a>
-            <a class="gallery-tile" href="gallery.html">
-              <img src="assets/gallery/ATMS Hyderabad 2017/atms-2017-hyderabad.jpg" alt="ATMS 2017 in Hyderabad" loading="lazy">
-              <span>ATMS 2017 · Hyderabad</span>
-            </a>
-            <a class="gallery-tile" href="gallery.html">
-              <img src="assets/gallery/Kuala Lumpur Malaysia/kuala-lumpur-malaysia.jpg" alt="Travel moment in Kuala Lumpur, Malaysia" loading="lazy">
-              <span>Kuala Lumpur · Malaysia</span>
-            </a>
-            <a class="gallery-tile" href="gallery.html">
-              <img src="assets/gallery/ATMS Goa 2016/atms-2016-goa.jpg" alt="ATMS 2016 in Goa" loading="lazy">
-              <span>ATMS 2016 · Goa</span>
-            </a>
-            <a class="gallery-tile" href="gallery.html">
-              <img src="assets/gallery/Online Defense Viva/online-defense-viva.jpg" alt="Online defense viva" loading="lazy">
-              <span>Online Defense Viva</span>
-            </a>
           </div>
         </div>
+        <p class="live-status" id="home-gallery-status" aria-live="polite" hidden></p>
       </div>
     </section>
 
@@ -581,6 +570,66 @@
 
   <script>
     document.querySelector("#current-year").textContent = new Date().getFullYear();
+
+    const homeGalleryTrack = document.querySelector("#home-gallery-track");
+    const homeGalleryStatus = document.querySelector("#home-gallery-status");
+
+    function renderLatestAlbumCovers(albums) {
+      homeGalleryTrack.replaceChildren(...albums.map(album => {
+        const tile = document.createElement("a");
+        tile.className = "gallery-tile";
+        tile.href = "gallery.html";
+
+        const image = document.createElement("img");
+        image.src = album.image;
+        image.alt = album.alt;
+        image.loading = "lazy";
+        image.decoding = "async";
+
+        const title = document.createElement("span");
+        title.textContent = album.title;
+        tile.append(image, title);
+        return tile;
+      }));
+    }
+
+    fetch("gallery.html", { cache: "no-cache" })
+      .then(response => {
+        if (!response.ok) {
+          throw new Error(`Gallery page returned ${response.status}`);
+        }
+        return response.text();
+      })
+      .then(markup => {
+        const galleryDocument = new DOMParser().parseFromString(markup, "text/html");
+        const albums = Array.from(galleryDocument.querySelectorAll(".travel-card[data-event-date]"))
+          .map(card => {
+            const image = card.querySelector(".travel-card-image");
+            const title = card.querySelector("h3");
+            const eventDate = Date.parse(card.dataset.eventDate);
+            if (!image || !title || !image.getAttribute("src") || !Number.isFinite(eventDate)) {
+              throw new Error(`Album "${card.dataset.album}" has incomplete featured-photo metadata.`);
+            }
+            return {
+              eventDate,
+              image: image.getAttribute("src"),
+              alt: image.getAttribute("alt") || "",
+              title: title.textContent.trim()
+            };
+          })
+          .sort((first, second) => second.eventDate - first.eventDate);
+
+        if (albums.length < 3) {
+          throw new Error(`Gallery page has only ${albums.length} dated albums; three are required.`);
+        }
+
+        renderLatestAlbumCovers(albums.slice(0, 3));
+      })
+      .catch(error => {
+        homeGalleryStatus.hidden = false;
+        homeGalleryStatus.textContent = "Could not refresh the latest album covers; showing the saved featured albums.";
+        console.error("Could not load the latest featured albums.", error);
+      });
 
     const featuredVideoGrid = document.querySelector("#featured-video-grid");
     const featuredVideoPlayer = document.querySelector("#featured-video-player");
