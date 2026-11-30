@@ -53,6 +53,23 @@
       gap: 28px;
       margin-bottom: 28px;
     }
+    .research-heading-row { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; }
+    .scholar-metrics { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .scholar-metric {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--pale-green);
+      color: var(--green-dark);
+      text-decoration: none;
+      transition: border-color .2s ease, background .2s ease;
+    }
+    .scholar-metric:hover { border-color: var(--green); background: #dce8df; }
+    .scholar-metric-value { font-size: .95rem; font-weight: 700; line-height: 1; }
+    .scholar-metric-label { color: var(--muted); font-size: .75rem; }
     h1, h2, h3, p { margin-top: 0; }
     h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
     h1 { margin-bottom: 20px; font-size: clamp(3.2rem, 7vw, 5.75rem); letter-spacing: -.055em; line-height: .99; }
@@ -198,7 +215,19 @@
         <div class="section-heading">
           <div>
             <p class="eyebrow">Research profile</p>
-            <h2 id="research-title">Research</h2>
+            <div class="research-heading-row">
+              <h2 id="research-title">Research</h2>
+              <div class="scholar-metrics" aria-label="Google Scholar metrics">
+                <a class="scholar-metric" href="https://scholar.google.com/citations?user=sxYlvI0AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="110 Google Scholar citations">
+                  <span class="scholar-metric-value">110</span>
+                  <span class="scholar-metric-label">Citations</span>
+                </a>
+                <a class="scholar-metric" href="https://scholar.google.com/citations?user=sxYlvI0AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar h-index: 5">
+                  <span class="scholar-metric-value">5</span>
+                  <span class="scholar-metric-label">h-index</span>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
         <section class="phd-guidance" id="phd-guidance" aria-labelledby="phd-guidance-title">
