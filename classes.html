@@ -107,8 +107,22 @@
     .playlist-layout[hidden] { display: none; }
     .playlist-layout-card, .playlist-layout-player { min-width: 0; }
     .playlist-layout-player h3 { margin: 0 0 12px; }
-    .inline-playlist { width: 100%; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 4px; background: var(--pale-green); }
+    .inline-playlist { position: relative; width: 100%; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 4px; background: var(--pale-green); }
     .inline-playlist iframe { display: block; width: 100%; height: 100%; border: 0; }
+    .playlist-local-notice { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 24px; background: var(--pale-green); }
+    .playlist-local-notice p { margin: 0; color: var(--ink); }
+    .playlist-local-notice a { width: fit-content; color: var(--green-dark); font-weight: 700; }
+    .playlist-status { margin: 12px 0; color: var(--muted); font-size: .85rem; }
+    .playlist-status:empty { display: none; }
+    .playlist-video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-top: 16px; }
+    .playlist-video-grid[hidden] { display: none; }
+    .playlist-video-card { overflow: hidden; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); transition: border-color .2s ease, transform .2s ease; }
+    .playlist-video-card:hover { transform: translateY(-2px); }
+    .playlist-video-card.is-playing { border-color: var(--green); }
+    .playlist-video-trigger { display: block; width: 100%; padding: 0; border: 0; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+    .playlist-video-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--pale-green); }
+    .playlist-video-card iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
+    .playlist-video-title { display: block; padding: 9px 10px 11px; font-size: .84rem; line-height: 1.4; }
     .class-card[hidden] { display: none; }
     .class-card:hover { transform: translateY(-4px); box-shadow: 0 16px 38px rgb(29 48 45 / 7%); }
     .card-topline { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin: 0 20px 10px; padding-top: 16px; }
@@ -212,6 +226,8 @@
           <div class="playlist-layout-player">
             <h3>Playlist videos</h3>
             <div id="playlist-layout-player"></div>
+            <p class="playlist-status" id="playlist-status" aria-live="polite"></p>
+            <div class="playlist-video-grid" id="playlist-video-grid" hidden></div>
           </div>
         </div>
         <div class="card-grid" id="playlist-grid">
@@ -465,19 +481,134 @@
     }
 
     const playlistCards = [...playlistGrid.querySelectorAll(".class-card")];
+    const playlistStatus = document.querySelector("#playlist-status");
+    const playlistVideoGrid = document.querySelector("#playlist-video-grid");
     let activePlaylistCard = null;
     let activePlaylistPlayer = null;
     let activePlaylistNextCard = null;
+    let activeYouTubePlayer = null;
+    let activePlaylistVideoCard = null;
+    let activePlaylistVideoButton = null;
+    let playlistRequest = 0;
+    let youtubeApiPromise = null;
+
+    function loadYouTubeIframeApi() {
+      if (window.YT && window.YT.Player) {
+        return Promise.resolve(window.YT);
+      }
+      if (youtubeApiPromise) return youtubeApiPromise;
+
+      youtubeApiPromise = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = "https://www.youtube.com/iframe_api";
+        script.async = true;
+        window.onYouTubeIframeAPIReady = () => resolve(window.YT);
+        script.onerror = () => reject(new Error("The YouTube IFrame Player API failed to load"));
+        document.head.append(script);
+      });
+      return youtubeApiPromise;
+    }
+
+    async function loadPlaylistVideoDetails(videoIds, requestId) {
+      playlistStatus.textContent = `Loading ${videoIds.length} playlist videos...`;
+      const videos = new Array(videoIds.length);
+      let nextIndex = 0;
+      let failedTitles = 0;
+
+      const workers = Array.from({ length: Math.min(6, videoIds.length) }, async () => {
+        while (nextIndex < videoIds.length && requestId === playlistRequest) {
+          const index = nextIndex++;
+          const videoId = videoIds[index];
+          if (!/^[A-Za-z0-9_-]{11}$/.test(videoId)) {
+            failedTitles++;
+            console.error(`YouTube returned an invalid video ID at playlist position ${index + 1}.`);
+            continue;
+          }
+
+          const oembedUrl = new URL("https://www.youtube.com/oembed");
+          oembedUrl.searchParams.set("url", `https://www.youtube.com/watch?v=${videoId}`);
+          oembedUrl.searchParams.set("format", "json");
+
+          try {
+            const response = await fetch(oembedUrl);
+            if (!response.ok) {
+              throw new Error(`Video metadata request returned ${response.status}`);
+            }
+            const metadata = await response.json();
+            if (typeof metadata.title !== "string" || !metadata.title.trim()) {
+              throw new Error("Video metadata did not include a title");
+            }
+            videos[index] = { id: videoId, index, title: metadata.title.trim() };
+          } catch (error) {
+            failedTitles++;
+            videos[index] = { id: videoId, index, title: `Video ${index + 1}` };
+            console.error(`Could not load the title for playlist video ${index + 1}.`, error);
+          }
+        }
+      });
+
+      await Promise.all(workers);
+      if (requestId !== playlistRequest) return;
+
+      const buttons = videos.filter(Boolean).map(video => {
+        const card = document.createElement("article");
+        card.className = "playlist-video-card";
+        const button = document.createElement("button");
+        button.className = "playlist-video-trigger";
+        button.type = "button";
+        button.dataset.videoId = video.id;
+        button.dataset.videoTitle = video.title;
+        button.setAttribute("aria-label", `Play ${video.title}`);
+
+        const thumbnail = document.createElement("img");
+        thumbnail.src = `https://i.ytimg.com/vi/${encodeURIComponent(video.id)}/hqdefault.jpg`;
+        thumbnail.alt = "";
+        thumbnail.loading = "lazy";
+        thumbnail.decoding = "async";
+
+        const title = document.createElement("span");
+        title.className = "playlist-video-title";
+        title.textContent = video.title;
+        button.append(thumbnail, title);
+        card.append(button);
+        return card;
+      });
+
+      playlistVideoGrid.replaceChildren(...buttons);
+      playlistVideoGrid.hidden = false;
+      playlistStatus.textContent = failedTitles
+        ? `${buttons.length} videos listed; ${failedTitles} playlist item${failedTitles === 1 ? " was" : "s were"} not fully loaded.`
+        : `${buttons.length} videos. Select a thumbnail to play it in its box.`;
+      if (activeYouTubePlayer) {
+        activeYouTubePlayer.destroy();
+        activeYouTubePlayer = null;
+      }
+      if (activePlaylistPlayer) {
+        activePlaylistPlayer.remove();
+        activePlaylistPlayer = null;
+      }
+    }
 
     function closeActivePlaylist() {
       if (!activePlaylistCard) return;
-      activePlaylistPlayer.remove();
+      playlistRequest++;
+      if (activeYouTubePlayer) {
+        activeYouTubePlayer.destroy();
+        activeYouTubePlayer = null;
+      }
+      if (activePlaylistPlayer) activePlaylistPlayer.remove();
       playlistGrid.insertBefore(activePlaylistCard, activePlaylistNextCard);
       activePlaylistCard.setAttribute("aria-expanded", "false");
       activePlaylistCard.removeAttribute("aria-controls");
       playlistLayoutCard.replaceChildren();
       playlistLayoutPlayer.replaceChildren();
+      playlistStatus.replaceChildren();
+      playlistStatus.textContent = "";
+      playlistVideoGrid.replaceChildren();
+      playlistVideoGrid.hidden = true;
       playlistLayout.hidden = true;
+      activePlaylistVideoCard = null;
+      activePlaylistVideoButton = null;
       activePlaylistCard = null;
       activePlaylistPlayer = null;
       activePlaylistNextCard = null;
@@ -499,17 +630,30 @@
       }
       closeActivePlaylist();
 
+      const requestId = ++playlistRequest;
       activePlaylistNextCard = card.nextElementSibling;
       const playerFrame = document.createElement("div");
       playerFrame.className = "inline-playlist";
       playerFrame.id = `playlist-player-${playlistId}`;
-      const iframe = document.createElement("iframe");
-      iframe.src = `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(playlistId)}`;
-      iframe.title = `Playlist: ${card.querySelector("h3").textContent.trim()}`;
-      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-      iframe.referrerPolicy = "strict-origin-when-cross-origin";
-      iframe.allowFullscreen = true;
-      playerFrame.append(iframe);
+      const playerHost = document.createElement("div");
+      if (window.location.protocol === "file:") {
+        const notice = document.createElement("div");
+        notice.className = "playlist-local-notice";
+        const message = document.createElement("p");
+        message.textContent = "YouTube playback and playlist videos require this page to be served over HTTP(S). Open the website address to watch videos here.";
+        const playlistLink = document.createElement("a");
+        playlistLink.href = card.href;
+        playlistLink.target = "_blank";
+        playlistLink.rel = "noreferrer";
+        playlistLink.textContent = "Open this playlist on YouTube";
+        notice.append(message, playlistLink);
+        playerFrame.append(notice);
+        playlistStatus.textContent = "Serve this page over HTTP(S) to load the playlist videos.";
+      } else {
+        playerHost.id = `youtube-player-${playlistId}`;
+        playerFrame.append(playerHost);
+        playlistStatus.textContent = "Loading the playlist player...";
+      }
 
       playlistLayoutCard.append(card);
       playlistLayoutPlayer.append(playerFrame);
@@ -519,6 +663,80 @@
       activePlaylistCard = card;
       activePlaylistPlayer = playerFrame;
       playlistLayout.scrollIntoView({ behavior: "smooth", block: "start" });
+
+      if (window.location.protocol !== "file:") {
+        loadYouTubeIframeApi()
+          .then(YT => {
+            if (requestId !== playlistRequest || activePlaylistCard !== card) return;
+            activeYouTubePlayer = new YT.Player(playerHost, {
+              width: "100%",
+              height: "100%",
+              playerVars: {
+                listType: "playlist",
+                list: playlistId,
+                playsinline: 1,
+                origin: window.location.origin
+              },
+              events: {
+                onReady: event => {
+                  if (requestId !== playlistRequest) {
+                    event.target.destroy();
+                    return;
+                  }
+                  const videoIds = event.target.getPlaylist();
+                  if (!Array.isArray(videoIds) || videoIds.length === 0) {
+                    playlistStatus.textContent = "YouTube did not return any videos for this playlist.";
+                    console.error(`The YouTube player returned no video IDs for playlist ${playlistId}.`);
+                    return;
+                  }
+                  loadPlaylistVideoDetails(videoIds, requestId);
+                },
+                onError: event => {
+                  if (requestId !== playlistRequest) return;
+                  playlistStatus.textContent = `YouTube could not load this playlist (error ${event.data}).`;
+                  console.error(`The YouTube player failed to load playlist ${playlistId}.`, event.data);
+                }
+              }
+            });
+          })
+          .catch(error => {
+            if (requestId !== playlistRequest) return;
+            playlistStatus.textContent = "Could not load playlist videos. Please try again later.";
+            console.error(`Could not load the YouTube player for playlist ${playlistId}.`, error);
+          });
+      }
+    });
+
+    playlistVideoGrid.addEventListener("click", event => {
+      const button = event.target.closest(".playlist-video-trigger");
+      if (!button) return;
+
+      const videoId = button.dataset.videoId;
+      if (!/^[A-Za-z0-9_-]{11}$/.test(videoId || "")) {
+        throw new Error("The selected playlist video does not have a valid YouTube video ID");
+      }
+
+      const card = button.closest(".playlist-video-card");
+      if (activePlaylistVideoCard) {
+        activePlaylistVideoCard.replaceChildren(activePlaylistVideoButton);
+        activePlaylistVideoCard.classList.remove("is-playing");
+      }
+
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&playsinline=1`;
+      iframe.title = button.dataset.videoTitle;
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      iframe.allowFullscreen = true;
+
+      const title = document.createElement("span");
+      title.className = "playlist-video-title";
+      title.textContent = button.dataset.videoTitle;
+      card.replaceChildren(iframe, title);
+      card.classList.add("is-playing");
+      activePlaylistVideoCard = card;
+      activePlaylistVideoButton = button;
+      playlistStatus.textContent = `Playing in selected tile: ${button.dataset.videoTitle}`;
     });
 
     const playlistSearch = document.querySelector("#playlist-search");
