@@ -246,6 +246,20 @@
     .paper-meta { color: var(--orange) !important; font-weight: 650; }
     .paper-link { display: inline-flex; min-height: 44px; align-items: center; margin-top: auto; padding-top: 8px; color: var(--green-dark); font-weight: 700; text-underline-offset: 4px; }
     .live-status { margin: 16px 0 0; color: var(--muted); font-size: .9rem; }
+    .timetable-section { background: var(--surface); }
+    .timetable-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 5px; }
+    .timetable-table { width: 100%; min-width: 1080px; border-collapse: collapse; text-align: center; }
+    .timetable-table th, .timetable-table td { padding: 13px 10px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); white-space: nowrap; }
+    .timetable-table th { background: var(--pale-green); color: var(--green-dark); font-size: .8rem; letter-spacing: .03em; }
+    .timetable-table th:first-child, .timetable-table td:first-child { position: sticky; left: 0; z-index: 1; min-width: 76px; font-weight: 700; }
+    .timetable-table th:first-child { z-index: 2; }
+    .timetable-table td:first-child { background: var(--surface); text-align: left; }
+    .timetable-table th:last-child, .timetable-table td:last-child { border-right: 0; }
+    .timetable-table tbody tr:last-child td { border-bottom: 0; }
+    .timetable-slot { display: block; color: var(--ink); font-weight: 700; }
+    .timetable-venue { display: block; color: var(--muted); font-size: .78rem; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; }
+
     .featured-lectures { background: var(--paper); }
     .featured-video-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 14px; }
     .featured-video { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); }
@@ -439,6 +453,74 @@
           </article>
         </div>
         <p class="live-status" id="publication-status" aria-live="polite">Checking for recent journal papers…</p>
+      </div>
+    </section>
+
+    <section class="section timetable-section" aria-labelledby="timetable-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Teaching timetable</p>
+            <h2 id="timetable-title">Current Academic Load</h2>
+          </div>
+          <a class="text-link" href="classes.html">View full timetable ↗</a>
+        </div>
+        <div class="timetable-table-wrap">
+          <table class="timetable-table">
+            <caption class="visually-hidden">Weekly academic timetable, with days as rows and class times as columns.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Day</th>
+                <th scope="col">09:50–11:30</th>
+                <th scope="col">10:00–10:50</th>
+                <th scope="col">11:00–11:50</th>
+                <th scope="col">11:40–13:10</th>
+                <th scope="col">14:00–14:50</th>
+                <th scope="col">14:00–15:40</th>
+                <th scope="col">15:00–15:50</th>
+                <th scope="col">16:00–16:50</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Tue</th>
+                <td></td><td></td><td></td>
+                <td><span class="timetable-slot">L5 + L6</span><span class="timetable-venue">409 - CB</span></td>
+                <td></td><td></td><td></td><td></td>
+              </tr>
+              <tr>
+                <th scope="row">Wed</th>
+                <td></td>
+                <td><span class="timetable-slot">F1</span><span class="timetable-venue">417 - AB1</span></td>
+                <td></td><td></td><td></td>
+                <td><span class="timetable-slot">L37 + L38</span><span class="timetable-venue">419 - CB</span></td>
+                <td></td>
+                <td><span class="timetable-slot">E2</span><span class="timetable-venue">114 - CB</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Thu</th>
+                <td><span class="timetable-slot">L15 + L16</span><span class="timetable-venue">105 - CB</span></td>
+                <td></td><td></td><td></td>
+                <td><span class="timetable-slot">TE2</span><span class="timetable-venue">114 - CB</span></td>
+                <td></td><td></td><td></td>
+              </tr>
+              <tr>
+                <th scope="row">Fri</th>
+                <td></td><td></td>
+                <td><span class="timetable-slot">F1</span><span class="timetable-venue">417 - AB1</span></td>
+                <td></td><td></td><td></td><td></td><td></td>
+              </tr>
+              <tr>
+                <th scope="row">Sat</th>
+                <td></td><td></td>
+                <td><span class="timetable-slot">TF1</span><span class="timetable-venue">417 - AB1</span></td>
+                <td></td><td></td><td></td>
+                <td><span class="timetable-slot">E2</span><span class="timetable-venue">114 - CB</span></td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
