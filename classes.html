@@ -89,9 +89,10 @@
     .classes-section { background: var(--paper); }
     .section-note { max-width: 360px; margin: 0; color: var(--muted); font-size: .93rem; }
     .timetable-section { background: var(--surface); }
+    .schedule-day-filter { display: none; }
     .timetable-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 5px; }
-    .timetable-table { width: 100%; min-width: 1080px; border-collapse: collapse; text-align: center; }
-    .timetable-table th, .timetable-table td { padding: 13px 10px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); white-space: nowrap; }
+    .timetable-table { width: 100%; min-width: 900px; border-collapse: collapse; text-align: center; }
+    .timetable-table th, .timetable-table td { padding: 9px 8px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); white-space: nowrap; }
     .timetable-table th { background: var(--pale-green); color: var(--green-dark); font-size: .8rem; letter-spacing: .03em; }
     .timetable-table th:first-child, .timetable-table td:first-child { position: sticky; left: 0; z-index: 1; min-width: 76px; font-weight: 700; }
     .timetable-table th:first-child { z-index: 2; }
@@ -100,6 +101,43 @@
     .timetable-table tbody tr:last-child td { border-bottom: 0; }
     .timetable-slot { display: block; color: var(--ink); font-weight: 700; }
     .timetable-venue { display: block; color: var(--muted); font-size: .78rem; }
+    .semester-overview { overflow: hidden; border: 1px solid #bfd0c2; border-radius: 10px; background: linear-gradient(120deg, #e7eee8, #fffefa 75%); }
+    .semester-open-card { position: relative; display: grid; width: 100%; gap: 7px; padding: 24px 28px; border: 0; border-radius: 0; background: transparent; color: var(--ink); text-align: left; cursor: pointer; transition: background .2s ease; }
+    .semester-open-card:hover { background: rgb(46 90 77 / 4%); }
+    .semester-open-label { color: var(--green); font-size: .73rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .semester-open-title { font: 400 clamp(1.6rem, 3vw, 2.2rem)/1.15 var(--serif); }
+    .semester-open-code { color: var(--muted); font-size: .9rem; }
+    .semester-open-action { position: absolute; right: 24px; bottom: 24px; color: var(--green-dark); font-size: .84rem; font-weight: 700; }
+    .semester-dialog { width: min(960px, calc(100% - 32px)); max-width: none; max-height: min(90vh, 900px); padding: 0; overflow: hidden; border: 1px solid rgb(255 255 255 / 28%); border-radius: 10px; background: var(--surface); color: var(--ink); box-shadow: 0 24px 80px rgb(0 0 0 / 35%); }
+    .semester-dialog::backdrop { background: rgb(12 20 18 / 72%); backdrop-filter: blur(3px); }
+    .semester-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 17px 22px; border-bottom: 1px solid var(--line); }
+    .semester-dialog-header h2 { margin: 0; font-size: clamp(1.4rem, 3vw, 2rem); }
+    .semester-dialog-close { display: grid; width: 42px; height: 42px; flex: none; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--ink); font-size: 1.6rem; line-height: 1; cursor: pointer; }
+    .semester-dialog-close:hover { background: var(--pale-green); }
+    .semester-dialog-content { max-height: calc(min(90vh, 900px) - 77px); overflow-y: auto; overscroll-behavior: contain; padding: 22px; }
+    .dialog-section-title { margin: 0 0 15px; font: 600 1.15rem var(--serif); }
+    .dialog-schedule { margin-bottom: 28px; }
+    .semester-course { margin: 0 0 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+    .semester-course-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 14px; margin: 0; }
+    .semester-course-heading strong { font: 600 1.15rem var(--serif); }
+    .semester-course-heading span { color: var(--muted); font-size: .87rem; }
+    .semester-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .semester-group { min-width: 0; padding: 15px 16px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); }
+    .semester-group-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 11px; }
+    .semester-group-type { color: var(--green-dark); font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .semester-slot { padding: 4px 9px; border-radius: 100px; background: var(--pale-green); color: var(--green-dark); font-size: .78rem; font-weight: 700; white-space: nowrap; }
+    .semester-room { margin: 0 0 10px; font-size: .94rem; font-weight: 650; }
+    .semester-group-meta { display: grid; gap: 5px; margin: 0; color: var(--muted); font-size: .76rem; line-height: 1.45; }
+    .semester-group-meta div { overflow-wrap: anywhere; }
+    .semester-group-meta dt, .semester-group-meta dd { display: inline; margin: 0; }
+    .semester-group-meta dt { font-weight: 650; }
+    .course-resources { margin: 0 28px; padding: 18px 0 22px; border-top: 1px solid rgb(46 90 77 / 16%); }
+    .course-resource-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .course-resource-card { padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: rgb(255 255 255 / 76%); }
+    .course-resource-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .course-resource-heading h4 { margin: 0; font: 600 1rem var(--serif); }
+    .course-resource-status { flex: none; padding: 4px 8px; border-radius: 100px; background: var(--pale-green); color: var(--green-dark); font-size: .68rem; font-weight: 700; }
+    .course-resource-card p { margin: 0; color: var(--muted); font-size: .82rem; }
     .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; }
     .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .class-card {
@@ -208,6 +246,41 @@
       .site-nav .nav-label { white-space: nowrap; }
       .nav-icon { width: 18px; height: 18px; }
       .section-heading { align-items: start; flex-direction: column; gap: 15px; margin-bottom: 20px; }
+      .semester-open-card { padding: 20px; }
+      .semester-open-action { position: static; margin-top: 5px; }
+      .course-resources { margin-inline: 20px; padding: 14px 0 18px; }
+      .semester-dialog { width: calc(100% - 16px); max-height: 96vh; border-radius: 8px; }
+      .semester-dialog-header { padding: 13px 15px; }
+      .semester-dialog-content { max-height: calc(96vh - 69px); padding: 15px; }
+      .dialog-schedule { margin-bottom: 22px; }
+      .schedule-day-filter { display: flex; gap: 6px; overflow-x: auto; margin: -4px 0 12px; padding: 3px 1px 7px; }
+      .schedule-day-filter button { flex: 0 0 auto; min-width: 48px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 100px; background: var(--surface); color: var(--green-dark); font: inherit; font-size: .82rem; cursor: pointer; }
+      .schedule-day-filter button[aria-pressed="true"] { border-color: var(--green); background: var(--green); color: white; }
+      .timetable-table-wrap { overflow: visible; border: 0; }
+      .timetable-table { display: block; min-width: 0; }
+      .timetable-table thead { display: none; }
+      .timetable-table tbody { display: grid; gap: 9px; }
+      .timetable-table tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; padding: 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); }
+      .timetable-table-wrap[data-selected-day] .timetable-table tbody tr { display: none; }
+      .timetable-table-wrap[data-selected-day="Tue"] .timetable-table tbody tr[data-day="Tue"],
+      .timetable-table-wrap[data-selected-day="Wed"] .timetable-table tbody tr[data-day="Wed"],
+      .timetable-table-wrap[data-selected-day="Thu"] .timetable-table tbody tr[data-day="Thu"],
+      .timetable-table-wrap[data-selected-day="Fri"] .timetable-table tbody tr[data-day="Fri"],
+      .timetable-table-wrap[data-selected-day="Sat"] .timetable-table tbody tr[data-day="Sat"] { display: grid; }
+      .timetable-table th:first-child { position: static; grid-column: 1 / -1; min-width: 0; padding: 2px 3px 7px; border: 0; background: transparent; color: var(--green-dark); font-size: 1rem; text-align: left; }
+      .timetable-table td { min-width: 0; padding: 8px 9px; border: 0; border-radius: 5px; background: var(--paper); white-space: normal; text-align: left; }
+      .timetable-table td:not([data-time]) { display: none; }
+      .timetable-table td[data-time]::before { display: block; margin-bottom: 3px; color: var(--muted); content: attr(data-time); font-size: .68rem; font-weight: 650; }
+      .timetable-slot { font-size: .86rem; }
+      .timetable-venue { font-size: .72rem; }
+      .semester-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .semester-group { padding: 12px; }
+      .semester-group-top { align-items: flex-start; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+      .semester-slot { font-size: .74rem; }
+      .semester-room { font-size: .86rem; }
+      .semester-group-meta { font-size: .7rem; }
+      .course-resource-grid { grid-template-columns: 1fr; gap: 8px; }
+      .course-resource-card { padding: 13px; }
       .playlist-tools { align-items: stretch; flex-direction: column; gap: 5px; }
       .playlist-search { width: 100%; }
       .playlist-tool-actions { align-items: center; justify-content: space-between; }
@@ -227,6 +300,11 @@
       .course-video-row { grid-template-columns: 96px minmax(0, 1fr); gap: 10px; padding: 8px 6px; }
       .course-video-row img { width: 96px; }
     }
+    @media (max-width: 380px) {
+      .semester-dialog { width: calc(100% - 8px); }
+      .semester-dialog-content { padding: 12px; }
+      .semester-groups { grid-template-columns: 1fr; }
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
@@ -243,7 +321,7 @@
         <a href="index.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-6h6v6"/></svg><span class="nav-label">Home</span></a>
         <a href="profile.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c.7-3.5 3.1-5.3 7-5.3s6.3 1.8 7 5.3"/></svg><span class="nav-label">Profile</span></a>
         <a href="research.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5c2.6-.9 5.3-.5 8 1.2v12c-2.7-1.7-5.4-2.1-8-1.2zM20 5.5c-2.6-.9-5.3-.5-8 1.2M12 6.7v12"/></svg><span class="nav-label">Research</span></a>
-        <a href="classes.html" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="13" rx="2"/><path d="m10 8 5 3-5 3zM9 21h6"/></svg><span class="nav-label">Classes</span></a>
+        <a href="classes.html" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="13" rx="2"/><path d="m10 8 5 3-5 3zM9 21h6"/></svg><span class="nav-label">Academics</span></a>
         <a href="gallery.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="9" r="1.3"/><path d="m5 17 4.3-4.2 3.2 3 2.4-2.2 4.1 3.4"/></svg><span class="nav-label">Journeys</span></a>
         <a class="nav-contact" href="contact.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span class="nav-label">Connect</span><span class="nav-external" aria-hidden="true">↗</span></a>
       </nav>
@@ -253,70 +331,165 @@
   <main>
     <section class="section timetable-section" aria-labelledby="timetable-title">
       <div class="wrap">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Teaching timetable</p>
-            <h2 id="timetable-title">Current Academic Load</h2>
-          </div>
-        </div>
-        <div class="timetable-table-wrap">
-          <table class="timetable-table">
-            <caption class="visually-hidden">Weekly academic timetable, with days as rows and class times as columns.</caption>
-            <thead>
-              <tr>
-                <th scope="col">Day</th>
-                <th scope="col">09:50–11:30</th>
-                <th scope="col">10:00–10:50</th>
-                <th scope="col">11:00–11:50</th>
-                <th scope="col">11:40–13:10</th>
-                <th scope="col">14:00–14:50</th>
-                <th scope="col">14:00–15:40</th>
-                <th scope="col">15:00–15:50</th>
-                <th scope="col">16:00–16:50</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Tue</th>
-                <td></td><td></td><td></td>
-                <td><span class="timetable-slot">L5 + L6</span><span class="timetable-venue">409 - CB</span></td>
-                <td></td><td></td><td></td><td></td>
-              </tr>
-              <tr>
-                <th scope="row">Wed</th>
-                <td></td>
-                <td><span class="timetable-slot">F1</span><span class="timetable-venue">417 - AB1</span></td>
-                <td></td><td></td><td></td>
-                <td><span class="timetable-slot">L37 + L38</span><span class="timetable-venue">419 - CB</span></td>
-                <td></td>
-                <td><span class="timetable-slot">E2</span><span class="timetable-venue">114 - CB</span></td>
-              </tr>
-              <tr>
-                <th scope="row">Thu</th>
-                <td><span class="timetable-slot">L15 + L16</span><span class="timetable-venue">105 - CB</span></td>
-                <td></td><td></td><td></td>
-                <td><span class="timetable-slot">TE2</span><span class="timetable-venue">114 - CB</span></td>
-                <td></td><td></td><td></td>
-              </tr>
-              <tr>
-                <th scope="row">Fri</th>
-                <td></td><td></td>
-                <td><span class="timetable-slot">F1</span><span class="timetable-venue">417 - AB1</span></td>
-                <td></td><td></td><td></td><td></td><td></td>
-              </tr>
-              <tr>
-                <th scope="row">Sat</th>
-                <td></td><td></td>
-                <td><span class="timetable-slot">TF1</span><span class="timetable-venue">417 - AB1</span></td>
-                <td></td><td></td><td></td>
-                <td><span class="timetable-slot">E2</span><span class="timetable-venue">114 - CB</span></td>
-                <td></td>
-              </tr>
-            </tbody>
-          </table>
+        <h2 id="timetable-title" class="visually-hidden">Current semester timetable</h2>
+        <div class="semester-overview">
+          <button class="semester-open-card" id="open-semester-details" type="button" aria-haspopup="dialog" aria-controls="semester-details">
+            <span class="semester-open-label">Current semester · Winter Semester 2026–27</span>
+            <span class="semester-open-title">Introduction to Programming</span>
+            <span class="semester-open-code">CSE1022 · General (Semester)</span>
+            <span class="semester-open-action">View timetable &amp; details <span aria-hidden="true">↗</span></span>
+          </button>
+          <section class="course-resources" aria-labelledby="course-resources-title">
+            <h3 class="dialog-section-title" id="course-resources-title">Course Resources</h3>
+            <div class="course-resource-grid">
+              <article class="course-resource-card">
+                <div class="course-resource-heading">
+                  <h4>Class Notes (PDFs)</h4>
+                  <span class="course-resource-status">Coming soon</span>
+                </div>
+                <p>PDF notes will be added here when they are ready.</p>
+              </article>
+              <article class="course-resource-card">
+                <div class="course-resource-heading">
+                  <h4>YouTube Videos</h4>
+                  <span class="course-resource-status">Coming soon</span>
+                </div>
+                <p>Course video links will be added here when available.</p>
+              </article>
+            </div>
+          </section>
         </div>
       </div>
     </section>
+
+    <dialog class="semester-dialog" id="semester-details" aria-labelledby="semester-dialog-title">
+      <header class="semester-dialog-header">
+        <h2 id="semester-dialog-title">Winter Semester 2026–27</h2>
+        <button class="semester-dialog-close" id="close-semester-details" type="button" aria-label="Close timetable details">&times;</button>
+      </header>
+      <div class="semester-dialog-content">
+        <section class="dialog-schedule" aria-labelledby="weekly-schedule-title">
+          <h3 class="dialog-section-title" id="weekly-schedule-title">Weekly Schedule</h3>
+          <div class="schedule-day-filter" role="group" aria-label="Choose a day to view">
+            <button type="button" data-schedule-day="Tue" aria-pressed="false">Tue</button>
+            <button type="button" data-schedule-day="Wed" aria-pressed="false">Wed</button>
+            <button type="button" data-schedule-day="Thu" aria-pressed="false">Thu</button>
+            <button type="button" data-schedule-day="Fri" aria-pressed="false">Fri</button>
+            <button type="button" data-schedule-day="Sat" aria-pressed="false">Sat</button>
+          </div>
+          <div class="timetable-table-wrap" id="weekly-timetable">
+            <table class="timetable-table">
+              <caption class="visually-hidden">Weekly academic timetable, with days as rows and class times as columns.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Day</th>
+                  <th scope="col">09:50–11:30</th>
+                  <th scope="col">10:00–10:50</th>
+                  <th scope="col">11:00–11:50</th>
+                  <th scope="col">11:40–13:10</th>
+                  <th scope="col">14:00–14:50</th>
+                  <th scope="col">14:00–15:40</th>
+                  <th scope="col">15:00–15:50</th>
+                  <th scope="col">16:00–16:50</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-day="Tue">
+                  <th scope="row">Tue</th>
+                  <td></td><td></td><td></td>
+                  <td data-time="11:40–13:10"><span class="timetable-slot">L5 + L6</span><span class="timetable-venue">409 - CB</span></td>
+                  <td></td><td></td><td></td><td></td>
+                </tr>
+                <tr data-day="Wed">
+                  <th scope="row">Wed</th>
+                  <td></td>
+                  <td data-time="10:00–10:50"><span class="timetable-slot">F1</span><span class="timetable-venue">417 - AB1</span></td>
+                  <td></td><td></td><td></td>
+                  <td data-time="14:00–15:40"><span class="timetable-slot">L37 + L38</span><span class="timetable-venue">419 - CB</span></td>
+                  <td></td>
+                  <td data-time="16:00–16:50"><span class="timetable-slot">E2</span><span class="timetable-venue">114 - CB</span></td>
+                </tr>
+                <tr data-day="Thu">
+                  <th scope="row">Thu</th>
+                  <td data-time="09:50–11:30"><span class="timetable-slot">L15 + L16</span><span class="timetable-venue">105 - CB</span></td>
+                  <td></td><td></td><td></td>
+                  <td data-time="14:00–14:50"><span class="timetable-slot">TE2</span><span class="timetable-venue">114 - CB</span></td>
+                  <td></td><td></td><td></td>
+                </tr>
+                <tr data-day="Fri">
+                  <th scope="row">Fri</th>
+                  <td></td><td></td>
+                  <td data-time="11:00–11:50"><span class="timetable-slot">F1</span><span class="timetable-venue">417 - AB1</span></td>
+                  <td></td><td></td><td></td><td></td><td></td>
+                </tr>
+                <tr data-day="Sat">
+                  <th scope="row">Sat</th>
+                  <td></td><td></td>
+                  <td data-time="11:00–11:50"><span class="timetable-slot">TF1</span><span class="timetable-venue">417 - AB1</span></td>
+                  <td></td><td></td><td></td>
+                  <td data-time="15:00–15:50"><span class="timetable-slot">E2</span><span class="timetable-venue">114 - CB</span></td>
+                  <td></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="semester-load-title">
+          <h3 class="dialog-section-title" id="semester-load-title">Course Enrollment</h3>
+          <div class="semester-course">
+            <p class="semester-course-heading"><strong>Introduction to Programming</strong><span>CSE1022 · General (Semester)</span></p>
+          </div>
+          <div class="semester-groups" aria-label="Introduction to Programming class groups">
+            <article class="semester-group">
+              <div class="semester-group-top"><span class="semester-group-type">ELA · Lab based component</span><span class="semester-slot">L15 + L16</span></div>
+              <p class="semester-room">Room 105 · CB</p>
+              <dl class="semester-group-meta">
+                <div><dt>Class ID:</dt> <dd>AP2026275001122</dd></div>
+                <div><dt>L-T-P-J-C:</dt> <dd>0-0-2-0-1.0</dd></div>
+                <div><dt>Attendance:</dt> <dd>Manual</dd></div>
+              </dl>
+            </article>
+            <article class="semester-group">
+              <div class="semester-group-top"><span class="semester-group-type">ELA · Lab based component</span><span class="semester-slot">L37 + L38</span></div>
+              <p class="semester-room">Room 419 · CB</p>
+              <dl class="semester-group-meta">
+                <div><dt>Class ID:</dt> <dd>AP2026275001137</dd></div>
+                <div><dt>L-T-P-J-C:</dt> <dd>0-0-2-0-1.0</dd></div>
+                <div><dt>Attendance:</dt> <dd>Manual</dd></div>
+              </dl>
+            </article>
+            <article class="semester-group">
+              <div class="semester-group-top"><span class="semester-group-type">ELA · Lab based component</span><span class="semester-slot">L5 + L6</span></div>
+              <p class="semester-room">Room 409 · CB</p>
+              <dl class="semester-group-meta">
+                <div><dt>Class ID:</dt> <dd>AP2026275001148</dd></div>
+                <div><dt>L-T-P-J-C:</dt> <dd>0-0-2-0-1.0</dd></div>
+                <div><dt>Attendance:</dt> <dd>Manual</dd></div>
+              </dl>
+            </article>
+            <article class="semester-group">
+              <div class="semester-group-top"><span class="semester-group-type">ETH · Class based learning</span><span class="semester-slot">F2 + TF2</span></div>
+              <p class="semester-room">Room 114 · CB</p>
+              <dl class="semester-group-meta">
+                <div><dt>Class ID:</dt> <dd>AP2026275001096</dd></div>
+                <div><dt>L-T-P-J-C:</dt> <dd>3-0-0-0-3.0</dd></div>
+                <div><dt>Attendance:</dt> <dd>Manual</dd></div>
+              </dl>
+            </article>
+            <article class="semester-group">
+              <div class="semester-group-top"><span class="semester-group-type">ETH · Class based learning</span><span class="semester-slot">F1 + TF1</span></div>
+              <p class="semester-room">Room 118 · CB</p>
+              <dl class="semester-group-meta">
+                <div><dt>Class ID:</dt> <dd>AP2026275001103</dd></div>
+                <div><dt>L-T-P-J-C:</dt> <dd>3-0-0-0-3.0</dd></div>
+                <div><dt>Attendance:</dt> <dd>Manual</dd></div>
+              </dl>
+            </article>
+          </div>
+        </section>
+      </div>
+    </dialog>
 
     <section class="section classes-section" id="classes" aria-labelledby="classes-title">
       <div class="wrap">
@@ -562,6 +735,44 @@
   </footer>
 
   <script>
+    const scheduleDayFilter = document.querySelector(".schedule-day-filter");
+    const weeklyTimetable = document.querySelector("#weekly-timetable");
+    const scheduleDays = [...scheduleDayFilter.querySelectorAll("[data-schedule-day]")];
+    const todayScheduleDay = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][new Date().getDay()];
+    const initialScheduleDay = scheduleDays.some(button => button.dataset.scheduleDay === todayScheduleDay)
+      ? todayScheduleDay
+      : "Tue";
+
+    function selectScheduleDay(day) {
+      weeklyTimetable.dataset.selectedDay = day;
+      scheduleDays.forEach(button => {
+        button.setAttribute("aria-pressed", String(button.dataset.scheduleDay === day));
+      });
+    }
+
+    selectScheduleDay(initialScheduleDay);
+    scheduleDayFilter.addEventListener("click", event => {
+      const button = event.target.closest("[data-schedule-day]");
+      if (button) selectScheduleDay(button.dataset.scheduleDay);
+    });
+
+    const semesterDialog = document.querySelector("#semester-details");
+    const openSemesterDetails = document.querySelector("#open-semester-details");
+    const closeSemesterDetails = document.querySelector("#close-semester-details");
+
+    openSemesterDetails.addEventListener("click", () => semesterDialog.showModal());
+    closeSemesterDetails.addEventListener("click", () => semesterDialog.close());
+    semesterDialog.addEventListener("click", event => {
+      if (event.target === semesterDialog) semesterDialog.close();
+    });
+    semesterDialog.addEventListener("cancel", event => {
+      event.preventDefault();
+      semesterDialog.close();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && semesterDialog.open) semesterDialog.close();
+    });
+
     const playlistThumbnailVideos = {
       "PLSqkx2qJL7qA": "-V9mHpe0hrA",
       "PL_6QR94iYxAUtTRdt5kIBKYoFB98wB9r7": "9JSDylJMPcM",
